@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>성격 나침반 | MBTI 성향 테스트</title>
+<meta name="description" content="짧은 질문으로 나의 MBTI 성향과 강점, 관계 스타일, 커리어 힌트를 확인해보세요.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F8FAFC">
+<meta property="og:type" content="website">
+<meta property="og:title" content="성격 나침반 | MBTI 성향 테스트">
+<meta property="og:description" content="짧은 질문으로 나의 MBTI 성향과 강점, 관계 스타일, 커리어 힌트를 확인해보세요.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="성격 나침반 | MBTI 성향 테스트">
+<meta name="twitter:description" content="짧은 질문으로 나의 MBTI 성향과 강점, 관계 스타일, 커리어 힌트를 확인해보세요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+<div class="ambient-glow glow-1"></div>
+<div class="ambient-glow glow-2"></div>
+<div class="ambient-glow glow-3"></div>
+<div class="grid-overlay"></div>
+
+<!-- Header Navigation -->
+<header class="top-nav">
+  <div class="nav-container">
+    <div class="nav-brand" id="nav-brand-btn" role="button" tabindex="0" aria-label="처음 화면으로 이동">
+      <div class="logo-icon-wrap">
+        <svg class="mini-compass" viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="18" class="mini-ring"/>
+          <line x1="20" y1="20" x2="20" y2="7" class="mini-needle-n"/>
+          <line x1="20" y1="20" x2="20" y2="33" class="mini-needle-s"/>
+          <circle cx="20" cy="20" r="2.5" class="mini-hub"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">성격 나침반</span>
+        <span class="brand-tag">PERSONALITY LAB</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- ===================== INTRO ===================== -->
+  <section id="screen-intro" class="screen active">
+    <div class="hero-section">
+      <div class="compass-hero-wrap">
+        <div class="compass-glow"></div>
+        <svg viewBox="0 0 200 200" class="compass" id="compass-intro">
+          <circle cx="100" cy="100" r="94" class="dial-ring-outer"/>
+          <circle cx="100" cy="100" r="82" class="dial-ring-inner"/>
+          <g class="ticks"></g>
+          <text x="100" y="24" class="dial-label">N</text>
+          <text x="100" y="186" class="dial-label">S</text>
+          <text x="14" y="104" class="dial-label">W</text>
+          <text x="186" y="104" class="dial-label">E</text>
+          <g id="needle-intro" class="needle-group">
+            <line x1="100" y1="100" x2="100" y2="28" class="needle needle-gold"/>
+            <line x1="100" y1="100" x2="100" y2="172" class="needle needle-teal"/>
+            <circle cx="100" cy="100" r="7" class="needle-hub"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="hero-badge">
+        <span class="pulse-dot"></span> 약 5분, 가볍게 확인하는 MBTI 성향
+      </div>
+
+      <h1 class="hero-title"><span class="gradient-text">성격 나침반</span></h1>
+      
+      <p class="hero-subtitle">
+        질문에 답하면 내 성향의 방향과 강점, 관계 스타일, 일하는 방식을 한 번에 정리해드립니다.
+      </p>
+
+      <!-- Test Mode Cards -->
+      <div class="mode-section">
+        <div class="mode-section-title">검사 길이 선택</div>
+        <div class="mode-grid">
+          <label class="mode-card" data-mode="quick">
+            <input type="radio" name="test-mode" value="quick">
+            <div class="mode-content">
+              <div class="mode-head">
+                <span class="mode-icon">⚡</span>
+                <span class="mode-name">빠른 검사</span>
+              </div>
+              <div class="mode-time">16문항 · 약 3분</div>
+              <p>핵심 질문만 보고 빠르게 결과를 확인합니다.</p>
+            </div>
+          </label>
+
+          <label class="mode-card active" data-mode="standard">
+            <input type="radio" name="test-mode" value="standard" checked>
+            <div class="mode-content recommended-border">
+              <div class="mode-head">
+                <span class="mode-icon">🎯</span>
+                <span class="mode-name">표준 검사</span>
+                <span class="mini-tag">추천</span>
+              </div>
+              <div class="mode-time">36문항 · 약 5분</div>
+              <p>문항 수와 소요 시간이 균형 잡힌 기본 모드입니다.</p>
+            </div>
+          </label>
+
+          <label class="mode-card" data-mode="deep">
+            <input type="radio" name="test-mode" value="deep">
+            <div class="mode-content">
+              <div class="mode-head">
+                <span class="mode-icon">🔬</span>
+                <span class="mode-name">풀 검사</span>
+              </div>
+              <div class="mode-time">60문항 · 약 8분</div>
+              <p>더 많은 질문으로 성향의 세부 차이를 살펴봅니다.</p>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <div class="hero-cta">
+        <button class="btn-primary btn-hero" id="btn-start">
+          <span>검사 시작하기</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+
+      <div class="features-bar">
+        <div class="feat-pill">성향 비율</div>
+        <div class="feat-pill">강점과 성장 포인트</div>
+        <div class="feat-pill">관계와 커리어 힌트</div>
+        <div class="feat-pill">결과 이미지 저장</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== QUIZ ===================== -->
+  <section id="screen-quiz" class="screen">
+    <div class="quiz-container">
+      <div class="quiz-head-bar">
+        <div class="progress-info-group">
+          <div class="progress-numbers">
+            <span id="progress-current" class="current-num">01</span>
+            <span class="slash">/</span>
+            <span id="progress-total" class="total-num">36</span>
+          </div>
+          <div class="axis-tag-pill" id="axis-tag">성향 질문</div>
+        </div>
+        <div class="time-rem" id="time-estimate">약 5분 남음</div>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-fill-bar" id="progress-fill"></div>
+      </div>
+
+      <div class="question-card">
+        <div class="question-card-head">
+          <span class="q-badge" id="question-index">Q1</span>
+          <span class="q-tip">가장 가까운 답을 골라주세요</span>
+        </div>
+
+        <h2 class="question-title" id="question-text">질문이 여기에 표시됩니다</h2>
+
+        <div class="likert-indicator">
+          <span class="disagree-label">비동의 (아니다)</span>
+          <span class="neutral-label">중립</span>
+          <span class="agree-label">동의 (그렇다)</span>
+        </div>
+
+        <div class="likert-row" id="likert">
+          <button class="likert-btn val-m2" data-value="-2">
+            <div class="dot-shape"></div>
+            <span class="likert-txt">매우<br>아니다</span>
+            <span class="key-badge">1</span>
+          </button>
+          <button class="likert-btn val-m1" data-value="-1">
+            <div class="dot-shape"></div>
+            <span class="likert-txt">아니다</span>
+            <span class="key-badge">2</span>
+          </button>
+          <button class="likert-btn val-0" data-value="0">
+            <div class="dot-shape"></div>
+            <span class="likert-txt">보통</span>
+            <span class="key-badge">3</span>
+          </button>
+          <button class="likert-btn val-p1" data-value="1">
+            <div class="dot-shape"></div>
+            <span class="likert-txt">그렇다</span>
+            <span class="key-badge">4</span>
+          </button>
+          <button class="likert-btn val-p2" data-value="2">
+            <div class="dot-shape"></div>
+            <span class="likert-txt">매우<br>그렇다</span>
+            <span class="key-badge">5</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="quiz-nav-row">
+        <button class="btn-ghost-nav" id="btn-back">← 이전 문항</button>
+        <button class="btn-ghost-nav" id="btn-restart-mid">처음부터 다시</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== RESULT ===================== -->
+  <section id="screen-result" class="screen">
+    <div class="result-dashboard">
+      
+      <!-- Result Top Banner -->
+      <div class="result-hero-card">
+        <div class="result-top-tag">나의 성격 리포트</div>
+
+        <div class="hero-type-block">
+          <h1 class="main-type-code" id="result-type">ENFP-A</h1>
+          <div class="identity-info-box" id="result-identity-box">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <h2 class="type-main-title" id="result-title">재기발랄한 활동가</h2>
+        <div class="type-keyword-list" id="result-keywords"></div>
+      </div>
+
+      <!-- Identity Axis Explanation Card (-A vs -T) -->
+      <div class="identity-explain-card" id="identity-explain-card">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Tab Navigation -->
+      <nav class="dashboard-tabs">
+        <button class="d-tab active" data-tab="tab-overview">📊 종합 지표</button>
+        <button class="d-tab" data-tab="tab-cognitive">🧠 8대 인지기능</button>
+        <button class="d-tab" data-tab="tab-traits">💎 강점 & 성장점</button>
+        <button class="d-tab" data-tab="tab-romance">💖 연애 & 대인관계</button>
+        <button class="d-tab" data-tab="tab-career">💼 추천 커리어</button>
+        <button class="d-tab" data-tab="tab-stress">🧘 스트레스 솔루션</button>
+        <button class="d-tab" data-tab="tab-compatibility">🗺️ 궁합 지도</button>
+        <button class="d-tab" data-tab="tab-math">📐 채점 방식</button>
+      </nav>
+
+      <!-- TAB 1: OVERVIEW -->
+      <div class="tab-pane active" id="tab-overview">
+        <div class="dash-card">
+          <div class="dash-card-title">📌 성격 요약 및 총평</div>
+          <p class="result-desc" id="result-desc"></p>
+        </div>
+
+        <div class="dash-card result-gauges-card">
+          <div class="dash-card-title">📊 5대 성격 축 선호 비율</div>
+          <div class="gauges-container" id="gauges"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: COGNITIVE FUNCTIONS -->
+      <div class="tab-pane" id="tab-cognitive">
+        <div class="dash-card">
+          <div class="dash-card-title">🧠 8대 심리 인지 기능 분포 (Cognitive Functions)</div>
+          <p class="dash-card-sub">카를 융의 심리학적 유형론에 기반한 인지기능 발달 스펙트럼입니다.</p>
+          
+          <div class="radar-box">
+            <canvas id="radar-canvas" width="360" height="360"></canvas>
+          </div>
+
+          <div class="cognitive-grid" id="cognitive-stack"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: STRENGTHS & GROWTH -->
+      <div class="tab-pane" id="tab-traits">
+        <div class="traits-dual-grid">
+          <div class="trait-column strength-col">
+            <div class="col-head">
+              <span class="col-icon">✨</span>
+              <h3>나만의 대표 강점 Top 5</h3>
+            </div>
+            <ul id="result-strengths"></ul>
+          </div>
+          <div class="trait-column growth-col">
+            <div class="col-head">
+              <span class="col-icon">🌱</span>
+              <h3>성장 및 유의 포인트 Top 5</h3>
+            </div>
+            <ul id="result-growth"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: ROMANCE -->
+      <div class="tab-pane" id="tab-romance">
+        <div class="dash-card">
+          <div class="dash-card-title">💘 연애 성향 및 애정 표현 스타일</div>
+          <div class="content-box" id="result-romance"></div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-title">💡 갈등 예방 및 소통 가이드</div>
+          <div class="content-box" id="result-romance-tips"></div>
+        </div>
+      </div>
+
+      <!-- TAB 5: CAREER -->
+      <div class="tab-pane" id="tab-career">
+        <div class="dash-card">
+          <div class="dash-card-title">🎯 최적의 추천 직업군 Top 6</div>
+          <div class="job-pill-grid" id="result-career-jobs"></div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-title">🏢 조직 내 일하는 방식 및 업무 환경</div>
+          <div class="content-box" id="result-career-style"></div>
+        </div>
+      </div>
+
+      <!-- TAB 6: STRESS -->
+      <div class="tab-pane" id="tab-stress">
+        <div class="dash-card">
+          <div class="dash-card-title">⚠️ 스트레스 원인 및 발생 징후</div>
+          <div class="content-box" id="result-stress-causes"></div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-title">🍵 멘탈 회복 맞춤형 솔루션</div>
+          <div class="content-box" id="result-stress-remedy"></div>
+        </div>
+      </div>
+
+      <!-- TAB 7: COMPATIBILITY -->
+      <div class="tab-pane" id="tab-compatibility">
+        <div class="compat-dual-grid">
+          <div class="compat-box best-box">
+            <div class="compat-tag best">BEST SYNERGY</div>
+            <h3>최고의 시너지 궁합</h3>
+            <div class="compat-code" id="result-compat-best-type">INTJ, INFJ</div>
+            <p id="result-compat-best-desc"></p>
+          </div>
+          <div class="compat-box worst-box">
+            <div class="compat-tag conflict">CHECK MATCH</div>
+            <h3>주의가 필요한 관계</h3>
+            <div class="compat-code" id="result-compat-worst-type">ISTJ, ESTJ</div>
+            <p id="result-compat-worst-desc"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 8: SCORING METHOD -->
+      <div class="tab-pane" id="tab-math">
+        <div class="dash-card">
+          <div class="dash-card-title">📐 채점 방식</div>
+          <div class="content-box">
+            <p>응답값을 각 성향 축에 더해 어느 쪽 경향이 더 강한지 계산합니다.</p>
+            
+            <div class="formula-code-box">
+              <code>
+1. 응답 점수:<br>
+   • 매우 아니다 = -2 | 아니다 = -1 | 보통 = 0 | 그렇다 = +1 | 매우 그렇다 = +2<br><br>
+2. 성향 축 점수:<br>
+   • Raw Score = Σ (문항 방향 dir_i × 응답 값 val_i)<br><br>
+3. 비율 변환:<br>
+   • 선호 비율(%) = 50% + [ Raw Score / (문항수 × 2) ] × 50%<br>
+   • 예시: E/I 축 8문항 중 Raw Score가 +8이면, E선호도 = 50 + (8 / 16) × 50 = 75%
+              </code>
+            </div>
+
+            <h4 style="color:var(--gold); margin: 20px 0 10px; font-size:1.15rem;">내 응답 채점 내역</h4>
+            <div id="live-math-breakdown" class="live-math-box"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Floating Bar -->
+      <div class="result-action-bar">
+        <button class="btn-primary btn-action" id="btn-download-card">
+          <span>🖼️ 결과 리포트 이미지 저장 (PNG)</span>
+        </button>
+        <button class="btn-ghost-nav" id="btn-open-encyclopedia-result">
+          <span>📚 백과사전 보기</span>
+        </button>
+        <button class="btn-ghost-nav" id="btn-restart">
+          <span>🔄 다시 검사하기</span>
+        </button>
+      </div>
+
+      <p class="disclaimer-text">
+        본 테스트는 자기 이해를 돕는 참고용 도구이며, 공식 MBTI® 검사와는 별개의 서비스입니다.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<!-- MODAL 1: ENCYCLOPEDIA -->
+<div class="modal-overlay" id="modal-encyclopedia" role="dialog" aria-modal="true" aria-labelledby="modal-encyclopedia-title">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="modal-encyclopedia-title">📚 16가지 MBTI 성격 유형 백과사전</h2>
+      <button class="modal-close-btn" id="btn-close-encyclopedia" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-content-area">
+      <div class="enc-filter-bar">
+        <button class="enc-tab active" data-group="all">전체 (16)</button>
+        <button class="enc-tab" data-group="NT">분석가형 (NT)</button>
+        <button class="enc-tab" data-group="NF">외교관형 (NF)</button>
+        <button class="enc-tab" data-group="SJ">관리자형 (SJ)</button>
+        <button class="enc-tab" data-group="SP">탐험가형 (SP)</button>
+      </div>
+      <div class="encyclopedia-grid" id="encyclopedia-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Hidden Canvas for Export PNG -->
+<canvas id="card-export-canvas" width="800" height="1060" style="display:none;"></canvas>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
