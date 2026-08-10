@@ -10,9 +10,17 @@
 
 ## 📱 서비스 미리보기 (Screenshots)
 
-| 메인 인트로 화면 | 검사 결과 대시보드 |
-|:---:|:---:|
-| ![메인 인트로 화면](assets/preview_intro.png) | ![검사 결과 대시보드](assets/preview_result.png) |
+<p align="center">
+  <sub><b>메인 인트로 화면</b></sub><br>
+  <br>
+  <img src="assets/main.png" width="300" alt="메인 인트로 화면">
+</p>
+
+<p align="center">
+  <sub><b>검사 결과 대시보드</b></sub><br>
+  <br>
+  <img src="assets/result.png" width="300" alt="검사 결과 대시보드">
+</p>
 
 ---
 
@@ -66,8 +74,8 @@
 ```
 mbti/
 ├── assets/           # 리드미 스크린샷 및 UI 이미지 자산
-│   ├── preview_intro.png
-│   └── preview_result.png
+│   ├── main.png
+│   └── result.png
 ├── index.html        # SPA 레이아웃 및 8개 대시보드 탭, 1:1 비교 모달 구조
 ├── style.css         # 글래스모피즘 디자인 시스템, CSS 변수 테마 및 인지기능 배지 스타일
 ├── script.js         # 60문항 OEJTS 채점 엔진, 16개 MBTI 사전, Canvas 차트 렌더러

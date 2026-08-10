@@ -206,7 +206,7 @@
         <div class="direct-lookup-card">
           <div class="direct-lookup-head">
             <span class="direct-icon">💡</span>
-            <span class="direct-lookup-title">이미 내 MBTI를 알고 계신가요?</span>
+            <span class="direct-lookup-title">이미 본인의 MBTI를 알고 계신가요?</span>
           </div>
           <div class="direct-lookup-row">
             <select id="direct-type-select" class="type-select-dropdown" aria-label="MBTI 유형 선택">
@@ -245,7 +245,8 @@
               <option value="ESFP-T">ESFP-T (자유로운 영혼의 연예인 - 신중형)</option>
             </select>
             <button class="btn-direct" id="btn-direct-lookup">
-              <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
@@ -394,8 +395,20 @@
           </div>
 
           <div class="dash-card result-gauges-card">
-            <div class="dash-card-title">📊 5대 성격 축 선호 비율</div>
-            <div class="gauges-container" id="gauges"></div>
+            <div class="evidence-card-head expanded" id="btn-toggle-gauges" role="button" tabindex="0"
+              aria-expanded="true">
+              <div class="evidence-title-block">
+                <div class="dash-card-title" style="margin-top:0;">📊 5대 성격 축 선호 비율</div>
+                <p class="dash-card-sub" style="margin:0;">마인드, 에너지, 본성, 전술, 정서 지표별 상세 선호 백분율입니다.</p>
+              </div>
+              <div class="btn-evidence-toggle">
+                <span class="toggle-lbl">접기</span>
+                <span class="toggle-arrow">▼</span>
+              </div>
+            </div>
+            <div class="gauges-collapse-body" id="gauges-collapse-body" style="display: block;">
+              <div class="gauges-container" id="gauges"></div>
+            </div>
           </div>
         </div>
 
@@ -492,7 +505,8 @@
           <div class="dash-card">
             <div class="dash-card-title">📐 진단 원리 & 수식</div>
             <div class="content-box">
-              <p>오픈소스 심리측정 모델(OEJTS, Open Extended Jungian Type Scales) 기반의 직관적인 방향성 합산(Directional Summation) 방식으로 성향 선호 강도를 계산합니다.</p>
+              <p>오픈소스 심리측정 모델(OEJTS, Open Extended Jungian Type Scales) 기반의 직관적인 방향성 합산(Directional Summation) 방식으로 성향
+                선호 강도를 계산합니다.</p>
 
               <div class="formula-code-box">
                 <code>
@@ -527,7 +541,8 @@
         </div>
 
         <p class="disclaimer-text">
-          본 검사는 오픈소스 심리측정 모델(OEJTS, Open Extended Jungian Type Scales) 기반으로 제작된 참고용 무료 성향 분석 서비스이며, 공식 MBTI® 상표 검사와는 구별되는 독립적인 도구입니다.
+          본 검사는 오픈소스 심리측정 모델(OEJTS, Open Extended Jungian Type Scales) 기반으로 제작된 참고용 무료 성향 분석 서비스이며, 공식 MBTI® 상표 검사와는
+          구별되는 독립적인 도구입니다.
         </p>
       </div>
     </section>

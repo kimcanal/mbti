@@ -2273,6 +2273,29 @@ function initEvidenceCardToggle() {
   });
 }
 
+function initGaugesCardToggle() {
+  const btnToggle = document.getElementById('btn-toggle-gauges');
+  const collapseBody = document.getElementById('gauges-collapse-body');
+  if (!btnToggle || !collapseBody) return;
+
+  btnToggle.addEventListener('click', () => {
+    playSound('click');
+    const isHidden = collapseBody.style.display === 'none';
+    collapseBody.style.display = isHidden ? 'block' : 'none';
+    btnToggle.classList.toggle('expanded', isHidden);
+    btnToggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+    const lbl = btnToggle.querySelector('.toggle-lbl');
+    if (lbl) lbl.textContent = isHidden ? '접기' : '상세 보기';
+  });
+
+  btnToggle.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      btnToggle.click();
+    }
+  });
+}
+
 /* ------------------ APP INITIALIZATION ------------------ */
 document.addEventListener('DOMContentLoaded', () => {
   checkAndPromptRestoration();
@@ -2280,5 +2303,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initTouchSwipeTabs();
   initDeepLinkCheck();
   initEvidenceCardToggle();
+  initGaugesCardToggle();
 });
 
