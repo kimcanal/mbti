@@ -1721,8 +1721,8 @@ function initCompatModal() {
   selectA.innerHTML = '';
   selectB.innerHTML = '';
   Object.keys(MBTI_DICTIONARY).forEach(code => {
-    selectA.add(new Option(`${code} (${MBTI_DICTIONARY[code].title})`, code));
-    selectB.add(new Option(`${code} (${MBTI_DICTIONARY[code].title})`, code));
+    selectA.add(new Option(code, code));
+    selectB.add(new Option(code, code));
   });
   selectA.value = 'ENFP';
   selectB.value = 'INTJ';
@@ -2008,9 +2008,8 @@ function initCompareSelectors() {
   selectCompareA.innerHTML = '';
   selectCompareB.innerHTML = '';
   types.forEach(t => {
-    const name = MBTI_DICTIONARY[t].title;
-    selectCompareA.options.add(new Option(`${t} (${name})`, t));
-    selectCompareB.options.add(new Option(`${t} (${name})`, t));
+    selectCompareA.options.add(new Option(t, t));
+    selectCompareB.options.add(new Option(t, t));
   });
   selectCompareA.value = 'ENFP';
   selectCompareB.value = 'INTJ';
