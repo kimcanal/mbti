@@ -527,6 +527,104 @@
           </div>
         </div>
 
+        <!-- SURVEY CARD: MBTI Accuracy & Validation -->
+        <div class="dash-card survey-card" id="survey-card-container">
+          <div class="survey-header">
+            <div class="survey-icon-badge">🎯</div>
+            <div class="survey-title-group">
+              <h3 class="survey-main-title">진단 결과 일치도 검증 설문</h3>
+              <p class="survey-sub-title">평소 알고 있던 내 MBTI와 이번 검사 결과가 얼마나 일치하나요? 알고리즘 정확도 향상에 큰 도움이 됩니다!</p>
+            </div>
+          </div>
+
+          <form name="mbti-feedback" id="mbti-survey-form" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="mbti-feedback" />
+            <p style="display:none;"><label>Bot Field: <input name="bot-field" /></label></p>
+            <input type="hidden" name="test_result_mbti" id="survey-hidden-test-result" value="" />
+
+            <div class="survey-form-grid">
+              <!-- Q1: Known MBTI -->
+              <div class="survey-field-group">
+                <label for="survey-known-mbti" class="survey-field-label">
+                  <span class="survey-step-num">1</span> 평소 알고 있던 내 MBTI
+                </label>
+                <div class="survey-select-wrapper">
+                  <select name="known_mbti" id="survey-known-mbti" class="survey-select-input" required>
+                    <option value="" disabled selected>유형을 선택해 주세요</option>
+                    <option value="UNKNOWN">❓ 모름 / 이번 검사가 처음임</option>
+                    <option value="INTJ">INTJ (용의주도한 전략가)</option>
+                    <option value="INTP">INTP (논리적인 사색가)</option>
+                    <option value="ENTJ">ENTJ (대담한 통솔자)</option>
+                    <option value="ENTP">ENTP (뜨거운 논쟁을 즐기는 변론가)</option>
+                    <option value="INFJ">INFJ (선의의 옹호자)</option>
+                    <option value="INFP">INFP (이타적인 중재자)</option>
+                    <option value="ENFJ">ENFJ (정의로운 사회운동가)</option>
+                    <option value="ENFP">ENFP (재기발랄한 활동가)</option>
+                    <option value="ISTJ">ISTJ (청렴결백한 논리주의자)</option>
+                    <option value="ISFJ">ISFJ (용감한 수호자)</option>
+                    <option value="ESTJ">ESTJ (엄격한 관리자)</option>
+                    <option value="ESFJ">ESFJ (사교적인 외교관)</option>
+                    <option value="ISTP">ISTP (만능 재주꾼)</option>
+                    <option value="ISFP">ISFP (호기심 많은 예술가)</option>
+                    <option value="ESTP">ESTP (모험을 즐기는 사업가)</option>
+                    <option value="ESFP">ESFP (자유로운 영혼의 연예인)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Q2: Accuracy Match Level -->
+              <div class="survey-field-group">
+                <label class="survey-field-label">
+                  <span class="survey-step-num">2</span> 이번 검사 결과와 일치도
+                </label>
+                <div class="survey-radio-cards">
+                  <label class="survey-radio-card">
+                    <input type="radio" name="match_level" value="exact" required />
+                    <div class="radio-card-content">
+                      <span class="radio-card-emoji">😍</span>
+                      <span class="radio-card-label">완벽히 일치</span>
+                    </div>
+                  </label>
+                  <label class="survey-radio-card">
+                    <input type="radio" name="match_level" value="similar" />
+                    <div class="radio-card-content">
+                      <span class="radio-card-emoji">🤔</span>
+                      <span class="radio-card-label">비슷함 (1~2글자 차이)</span>
+                    </div>
+                  </label>
+                  <label class="survey-radio-card">
+                    <input type="radio" name="match_level" value="different" />
+                    <div class="radio-card-content">
+                      <span class="radio-card-emoji">😅</span>
+                      <span class="radio-card-label">잘 안 맞음 (다름)</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Q3: Optional Comment -->
+              <div class="survey-field-group survey-full-width">
+                <label for="survey-feedback-text" class="survey-field-label">
+                  <span class="survey-step-num">3</span> 한 줄 피드백 (선택)
+                </label>
+                <input type="text" name="feedback_comment" id="survey-feedback-text" class="survey-text-input" placeholder="문항이나 결과 정확도에 대한 의견이 있으시면 자유롭게 남겨주세요!" maxlength="200" />
+              </div>
+            </div>
+
+            <div class="survey-submit-wrap">
+              <button type="submit" class="btn-primary survey-btn-submit" id="btn-survey-submit">
+                <span>🚀 설문 의견 제출하기</span>
+              </button>
+            </div>
+          </form>
+
+          <div class="survey-success-card" id="survey-success-box" style="display:none;">
+            <div class="success-sparkle">💖</div>
+            <h4 class="success-title">소중한 피드백이 전송되었습니다!</h4>
+            <p class="success-desc">응답해 주셔서 진심으로 감사드립니다. 더 정확하고 고도화된 성격 진단 알고리즘을 만드는 데 소중히 활용하겠습니다.</p>
+          </div>
+        </div>
+
         <!-- Action Floating Bar -->
         <div class="result-action-bar">
           <button class="btn-primary btn-action" id="btn-download-card">

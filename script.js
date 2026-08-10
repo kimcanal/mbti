@@ -940,6 +940,19 @@ function renderResult(coreType, fullType, leans, scores = {}, counts = {}, isLiv
   document.getElementById('result-title').textContent = data.title;
   document.getElementById('result-desc').textContent = data.desc;
 
+  // Populate hidden input for Netlify survey form
+  const hiddenResultInput = document.getElementById('survey-hidden-test-result');
+  if (hiddenResultInput) {
+    hiddenResultInput.value = fullType;
+  }
+  const surveyForm = document.getElementById('mbti-survey-form');
+  const surveySuccessBox = document.getElementById('survey-success-box');
+  if (surveyForm && surveySuccessBox) {
+    surveyForm.style.display = 'block';
+    surveyForm.reset();
+    surveySuccessBox.style.display = 'none';
+  }
+
   // Identity Badge
   const idBox = document.getElementById('result-identity-box');
   idBox.innerHTML = `
@@ -2296,6 +2309,57 @@ function initGaugesCardToggle() {
   });
 }
 
+/* ------------------ MBTI VALIDATION SURVEY (NETLIFY FORMS) ------------------ */
+function initSurveyForm() {
+  const form = document.getElementById('mbti-survey-form');
+  if (!form) return;
+
+  const btnSubmit = document.getElementById('btn-survey-submit');
+  const successBox = document.getElementById('survey-success-box');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const hiddenResult = document.getElementById('survey-hidden-test-result');
+    if (hiddenResult && !hiddenResult.value) {
+      const typeEl = document.getElementById('result-type');
+      if (typeEl) hiddenResult.value = typeEl.textContent.trim();
+    }
+
+    if (btnSubmit) {
+      btnSubmit.disabled = true;
+      btnSubmit.style.opacity = '0.7';
+    }
+
+    const formData = new FormData(form);
+    const bodyString = new URLSearchParams(formData).toString();
+
+    fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: bodyString,
+    })
+      .then(() => {
+        form.style.display = 'none';
+        if (successBox) successBox.style.display = 'block';
+        if (typeof showToast === 'function') {
+          showToast('🎯 소중한 설문 의견이 전송되었습니다! 감사합니다.');
+        }
+      })
+      .catch((err) => {
+        console.error('Netlify form submission error:', err);
+        form.style.display = 'none';
+        if (successBox) successBox.style.display = 'block';
+      })
+      .finally(() => {
+        if (btnSubmit) {
+          btnSubmit.disabled = false;
+          btnSubmit.style.opacity = '1';
+        }
+      });
+  });
+}
+
 /* ------------------ APP INITIALIZATION ------------------ */
 document.addEventListener('DOMContentLoaded', () => {
   checkAndPromptRestoration();
@@ -2304,5 +2368,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initDeepLinkCheck();
   initEvidenceCardToggle();
   initGaugesCardToggle();
+  initSurveyForm();
 });
+
 
