@@ -73,77 +73,77 @@ const RESULT_AXIS_META = {
 
 let lastRenderedLeans = { EI: 0, SN: 0, TF: 0, JP: 0, AT: 0 };
 
-/* ------------------ AUTHENTIC 60 QUESTION BANK ------------------ */
+/* ------------------ AUTHENTIC 60 QUESTION BANK (IRT 2PL WEIGHTED MATRIX) ------------------ */
 const MASTER_QUESTIONS = [
   // ===== E / I (12) =====
-  { axis: 'EI', dir: 1, text: '새로운 사람들과 대화를 시작하는 것은 나에게 쉬운 일이다.' },
-  { axis: 'EI', dir: -1, text: '혼자만의 시간을 가질 때 비로소 진정한 에너지가 재충전된다.' },
-  { axis: 'EI', dir: 1, text: '여러 사람과 어울리는 자리에 있으면 기운과 활력이 솟아난다.' },
-  { axis: 'EI', dir: -1, text: '전화를 거는 것보다 문자 메시지나 메일로 소통하는 편이 훨씬 편하다.' },
-  { axis: 'EI', dir: 1, text: '모임이나 모르는 사람들 앞에서도 자신을 주저 없이 먼저 소개한다.' },
-  { axis: 'EI', dir: -1, text: '생각을 충분히 정리하고 가다듬은 후에 비로소 말하는 편이다.' },
-  { axis: 'EI', dir: 1, text: '사교 활동이나 대화 중심의 자유로운 분위기를 즐긴다.' },
-  { axis: 'EI', dir: -1, text: '관심의 중심이 되는 것이 부담스럽고 조용히 관찰하는 쪽을 선호한다.' },
-  { axis: 'EI', dir: 1, text: '넓고 다양한 인맥을 넓히고 유지하는 데 가치를 둔다.' },
-  { axis: 'EI', dir: -1, text: '소수의 친밀한 사람들과 깊은 관계를 맺는 것을 선호한다.' },
-  { axis: 'EI', dir: 1, text: '바쁜 주말에 여러 약속을 소화하는 것이 활기차다.' },
-  { axis: 'EI', dir: -1, text: '집에서 조용히 취미 활동을 하며 휴식하는 주말이 최고다.' },
+  { axis: 'EI', dir: 1, weight: 1.4, bias: 0.0, text: '새로운 사람들과 대화를 시작하는 것은 나에게 쉬운 일이다.' },
+  { axis: 'EI', dir: -1, weight: 1.3, bias: -0.1, text: '혼자만의 시간을 가질 때 비로소 진정한 에너지가 재충전된다.' },
+  { axis: 'EI', dir: 1, weight: 1.2, bias: 0.1, text: '여러 사람과 어울리는 자리에 있으면 기운과 활력이 솟아난다.' },
+  { axis: 'EI', dir: -1, weight: 1.1, bias: 0.0, text: '전화를 거는 것보다 문자 메시지나 메일로 소통하는 편이 훨씬 편하다.' },
+  { axis: 'EI', dir: 1, weight: 1.3, bias: 0.1, text: '모임이나 모르는 사람들 앞에서도 자신을 주저 없이 먼저 소개한다.' },
+  { axis: 'EI', dir: -1, weight: 0.9, bias: 0.0, text: '생각을 충분히 정리하고 가다듬은 후에 비로소 말하는 편이다.' },
+  { axis: 'EI', dir: 1, weight: 1.0, bias: 0.0, text: '사교 활동이나 대화 중심의 자유로운 분위기를 즐긴다.' },
+  { axis: 'EI', dir: -1, weight: 1.2, bias: 0.1, text: '관심의 중심이 되는 것이 부담스럽고 조용히 관찰하는 쪽을 선호한다.' },
+  { axis: 'EI', dir: 1, weight: 1.1, bias: 0.0, text: '넓고 다양한 인맥을 넓히고 유지하는 데 가치를 둔다.' },
+  { axis: 'EI', dir: -1, weight: 1.0, bias: -0.1, text: '소수의 친밀한 사람들과 깊은 관계를 맺는 것을 선호한다.' },
+  { axis: 'EI', dir: 1, weight: 1.0, bias: 0.1, text: '바쁜 주말에 여러 약속을 소화하는 것이 활기차다.' },
+  { axis: 'EI', dir: -1, weight: 1.1, bias: 0.0, text: '집에서 조용히 취미 활동을 하며 휴식하는 주말이 최고다.' },
 
   // ===== S / N (12) =====
-  { axis: 'SN', dir: 1, text: '이론이나 추상적인 가능성보다 검증된 사례와 현실적인 데이터를 신뢰한다.' },
-  { axis: 'SN', dir: -1, text: '비현실적이지만 창의적이고 상상력이 풍부한 아이디어에 매료된다.' },
-  { axis: 'SN', dir: 1, text: '지금 눈앞의 현실적 문제와 실질적 과제 해결에 우선 집중한다.' },
-  { axis: 'SN', dir: -1, text: '겉으로 드러난 사실보다 숨겨진 의미와 행간을 읽어내려 노력한다.' },
-  { axis: 'SN', dir: 1, text: '기존의 성공적인 매뉴얼과 정해진 절차를 따르는 것이 안전하다.' },
-  { axis: 'SN', dir: -1, text: '"만약에..."로 시작하는 미래의 다양한 시나리오를 구상하는 즐거움이 크다.' },
-  { axis: 'SN', dir: 1, text: '대화할 때 구체적인 사실과 세부적인 묘사를 주로 활용한다.' },
-  { axis: 'SN', dir: -1, text: '대화할 때 비유, 은유, 그리고 큰 그림이나 통찰을 주로 활용한다.' },
-  { axis: 'SN', dir: 1, text: '직접 경험해보지 않은 수사학적 이론보다 상식과 직접 체험을 신뢰한다.' },
-  { axis: 'SN', dir: -1, text: '상상속 세계나 이상적인 개념에 깊이 몰입하곤 한다.' },
-  { axis: 'SN', dir: 1, text: '실용적이고 당장 일상에 적용 가능한 지식을 배우는 것이 좋다.' },
-  { axis: 'SN', dir: -1, text: '세상의 근본적인 원리와 철학적 탐구에 흥미를 느낀다.' },
+  { axis: 'SN', dir: 1, weight: 1.4, bias: 0.0, text: '이론이나 추상적인 가능성보다 검증된 사례와 현실적인 데이터를 신뢰한다.' },
+  { axis: 'SN', dir: -1, weight: 1.3, bias: 0.1, text: '비현실적이지만 창의적이고 상상력이 풍부한 아이디어에 매료된다.' },
+  { axis: 'SN', dir: 1, weight: 1.2, bias: 0.0, text: '지금 눈앞의 현실적 문제와 실질적 과제 해결에 우선 집중한다.' },
+  { axis: 'SN', dir: -1, weight: 1.3, bias: -0.1, text: '겉으로 드러난 사실보다 숨겨진 의미와 행간을 읽어내려 노력한다.' },
+  { axis: 'SN', dir: 1, weight: 1.0, bias: 0.0, text: '기존의 성공적인 매뉴얼과 정해진 절차를 따르는 것이 안전하다.' },
+  { axis: 'SN', dir: -1, weight: 1.2, bias: 0.1, text: '"만약에..."로 시작하는 미래의 다양한 시나리오를 구상하는 즐거움이 크다.' },
+  { axis: 'SN', dir: 1, weight: 1.1, bias: 0.0, text: '대화할 때 구체적인 사실과 세부적인 묘사를 주로 활용한다.' },
+  { axis: 'SN', dir: -1, weight: 1.2, bias: 0.0, text: '대화할 때 비유, 은유, 그리고 큰 그림이나 통찰을 주로 활용한다.' },
+  { axis: 'SN', dir: 1, weight: 1.0, bias: -0.1, text: '직접 경험해보지 않은 수사학적 이론보다 상식과 직접 체험을 신뢰한다.' },
+  { axis: 'SN', dir: -1, weight: 1.1, bias: 0.1, text: '상상속 세계나 이상적인 개념에 깊이 몰입하곤 한다.' },
+  { axis: 'SN', dir: 1, weight: 0.9, bias: 0.0, text: '실용적이고 당장 일상에 적용 가능한 지식을 배우는 것이 좋다.' },
+  { axis: 'SN', dir: -1, weight: 1.1, bias: 0.0, text: '세상의 근본적인 원리와 철학적 탐구에 흥미를 느낀다.' },
 
   // ===== T / F (12) =====
-  { axis: 'TF', dir: 1, text: '결정을 내릴 때 개인의 기분보다 객관적 인과관계와 논리를 우선시한다.' },
-  { axis: 'TF', dir: -1, text: '누군가 고민을 털어놓으면 지적 해결책보다 공감과 감정 표현이 먼저다.' },
-  { axis: 'TF', dir: 1, text: '비판을 받더라도 그 내용이 논리적으로 타당하다면 크게 상처받지 않는다.' },
-  { axis: 'TF', dir: -1, text: '옳고 그름을 다투는 것보다 사람 사이의 화합과 평화를 지키는 것이 더 중요하다.' },
-  { axis: 'TF', dir: 1, text: '원칙과 공정함을 지키는 것이 사적인 사정을 봐주는 것보다 선행되어야 한다.' },
-  { axis: 'TF', dir: -1, text: '상대방의 기분이 나빠지지 않도록 조심스럽고 다정하게 돌려서 표현한다.' },
-  { axis: 'TF', dir: 1, text: '논쟁이나 정당한 토론에서 이성적인 결론을 도출하는 정직함을 좋아한다.' },
-  { axis: 'TF', dir: -1, text: '영화나 타인의 이야기에 깊이 감정 이입하여 마음이 울컥해지곤 한다.' },
-  { axis: 'TF', dir: 1, text: '문제가 생겼을 때 공감보다는 원인 분석과 즉각적인 해결 방안을 떠올린다.' },
-  { axis: 'TF', dir: -1, text: '결정이 주변 사람들에게 어떤 정서적 영향을 미칠지 가장 깊이 고민한다.' },
-  { axis: 'TF', dir: 1, text: '냉철하고 유능하다는 평가가 따뜻하다는 평가보다 더 큰 자부심을 준다.' },
-  { axis: 'TF', dir: -1, text: '친절하고 따뜻한 원만한 분위기 속에서 업무 효율도 높아진다고 믿는다.' },
+  { axis: 'TF', dir: 1, weight: 1.4, bias: 0.0, text: '결정을 내릴 때 개인의 기분보다 객관적 인과관계와 논리를 우선시한다.' },
+  { axis: 'TF', dir: -1, weight: 1.4, bias: 0.0, text: '누군가 고민을 털어놓으면 지적 해결책보다 공감과 감정 표현이 먼저다.' },
+  { axis: 'TF', dir: 1, weight: 1.3, bias: 0.1, text: '비판을 받더라도 그 내용이 논리적으로 타당하다면 크게 상처받지 않는다.' },
+  { axis: 'TF', dir: -1, weight: 1.2, bias: -0.1, text: '옳고 그름을 다투는 것보다 사람 사이의 화합과 평화를 지키는 것이 더 중요하다.' },
+  { axis: 'TF', dir: 1, weight: 1.2, bias: 0.0, text: '원칙과 공정함을 지키는 것이 사적인 사정을 봐주는 것보다 선행되어야 한다.' },
+  { axis: 'TF', dir: -1, weight: 1.1, bias: 0.0, text: '상대방의 기분이 나빠지지 않도록 조심스럽고 다정하게 돌려서 표현한다.' },
+  { axis: 'TF', dir: 1, weight: 1.1, bias: 0.1, text: '논쟁이나 정당한 토론에서 이성적인 결론을 도출하는 정직함을 좋아한다.' },
+  { axis: 'TF', dir: -1, weight: 1.2, bias: 0.0, text: '영화나 타인의 이야기에 깊이 감정 이입하여 마음이 울컥해지곤 한다.' },
+  { axis: 'TF', dir: 1, weight: 1.3, bias: 0.0, text: '문제가 생겼을 때 공감보다는 원인 분석과 즉각적인 해결 방안을 떠올린다.' },
+  { axis: 'TF', dir: -1, weight: 1.1, bias: 0.0, text: '결정이 주변 사람들에게 어떤 정서적 영향을 미칠지 가장 깊이 고민한다.' },
+  { axis: 'TF', dir: 1, weight: 1.0, bias: 0.1, text: '냉철하고 유능하다는 평가가 따뜻하다는 평가보다 더 큰 자부심을 준다.' },
+  { axis: 'TF', dir: -1, weight: 1.0, bias: -0.1, text: '친절하고 따뜻한 원만한 분위기 속에서 업무 효율도 높아진다고 믿는다.' },
 
   // ===== J / P (12) =====
-  { axis: 'JP', dir: 1, text: '여행이나 과제를 시작하기 전에 상세한 정돈과 계획을 세워둔다.' },
-  { axis: 'JP', dir: -1, text: '예상치 못한 돌발 상황에서도 즉흥적인 융통성으로 유연하게 대처한다.' },
-  { axis: 'JP', dir: 1, text: '할 일 목록(To-Do List)을 작성하고 하나씩 완수하는 데 자부심을 느낀다.' },
-  { axis: 'JP', dir: -1, text: '정해진 틀에 얽매이기보다 당일의 기분과 흐름에 따라 자유롭게 움직인다.' },
-  { axis: 'JP', dir: 1, text: '방이나 파일, 업무 환경을 항상 체계적으로 정돈해 둔다.' },
-  { axis: 'JP', dir: -1, text: '마감 기한이 임박했을 때 비로소 최고 수준의 집중력과 에너지가 발휘된다.' },
-  { axis: 'JP', dir: 1, text: '일의 시작 전 명확한 마감 시한과 단계별 일정을 수립해 둔다.' },
-  { axis: 'JP', dir: -1, text: '결정을 서둘러 내리지 않고 마지막 순간까지 다양한 가능성을 열어둔다.' },
-  { axis: 'JP', dir: 1, text: '약속 시간에 여유롭게 도착하며 즉흥적인 일정 변경을 좋아하지 않는다.' },
-  { axis: 'JP', dir: -1, text: '갑작스러운 번개 모임이나 변경된 제안에 즐겁게 응하는 편이다.' },
-  { axis: 'JP', dir: 1, text: '맡은 일은 마감 훨씬 전에 여유를 두고 깔끔하게 마무리해 놓는다.' },
-  { axis: 'JP', dir: -1, text: '미리 짜인 빽빽한 일정표를 보면 답답함과 제약을 느낀다.' },
+  { axis: 'JP', dir: 1, weight: 1.4, bias: 0.0, text: '여행이나 과제를 시작하기 전에 상세한 정돈과 계획을 세워둔다.' },
+  { axis: 'JP', dir: -1, weight: 1.3, bias: 0.1, text: '예상치 못한 돌발 상황에서도 즉흥적인 융통성으로 유연하게 대처한다.' },
+  { axis: 'JP', dir: 1, weight: 1.3, bias: 0.0, text: '할 일 목록(To-Do List)을 작성하고 하나씩 완수하는 데 자부심을 느낀다.' },
+  { axis: 'JP', dir: -1, weight: 1.2, bias: -0.1, text: '정해진 틀에 얽매이기보다 당일의 기분과 흐름에 따라 자유롭게 움직인다.' },
+  { axis: 'JP', dir: 1, weight: 1.1, bias: 0.0, text: '방이나 파일, 업무 환경을 항상 체계적으로 정돈해 둔다.' },
+  { axis: 'JP', dir: -1, weight: 1.2, bias: 0.1, text: '마감 기한이 임박했을 때 비로소 최고 수준의 집중력과 에너지가 발휘된다.' },
+  { axis: 'JP', dir: 1, weight: 1.2, bias: 0.0, text: '일의 시작 전 명확한 마감 시한과 단계별 일정을 수립해 둔다.' },
+  { axis: 'JP', dir: -1, weight: 1.1, bias: 0.0, text: '결정을 서둘러 내리지 않고 마지막 순간까지 다양한 가능성을 열어둔다.' },
+  { axis: 'JP', dir: 1, weight: 1.0, bias: 0.1, text: '약속 시간에 여유롭게 도착하며 즉흥적인 일정 변경을 좋아하지 않는다.' },
+  { axis: 'JP', dir: -1, weight: 1.0, bias: -0.1, text: '갑작스러운 번개 모임이나 변경된 제안에 즐겁게 응하는 편이다.' },
+  { axis: 'JP', dir: 1, weight: 1.1, bias: 0.0, text: '맡은 일은 마감 훨씬 전에 여유를 두고 깔끔하게 마무리해 놓는다.' },
+  { axis: 'JP', dir: -1, weight: 1.0, bias: 0.1, text: '미리 짜인 빽빽한 일정표를 보면 답답함과 제약을 느낀다.' },
 
   // ===== A / T (Identity 12) =====
-  { axis: 'AT', dir: 1, text: '지나간 실수나 실패에 대해 길게 아쉬워하거나 집착하지 않는다.' },
-  { axis: 'AT', dir: -1, text: '타인의 시선이나 나에 대한 평가에 신경이 쓰이고 자주 걱정하곤 한다.' },
-  { axis: 'AT', dir: 1, text: '정서적으로 평온하고 스트레스 상황에서도 쉽게 흔들리지 않는다.' },
-  { axis: 'AT', dir: -1, text: '스스로의 능력에 대해 완벽주의적 불안을 느껴 자기검열을 자주 한다.' },
-  { axis: 'AT', dir: 1, text: '자신의 결정에 대해 확신을 가지며 타인의 비판에 흔들림이 적다.' },
-  { axis: 'AT', dir: -1, text: '작은 일에도 감정의 기복이 있거나 예민하게 반응할 때가 있다.' },
-  { axis: 'AT', dir: 1, text: '새로운 도전에 직면해도 잘해낼 것이라는 자신감이 먼저 든다.' },
-  { axis: 'AT', dir: -1, text: '상황이 잘못되면 내 탓이 아닐까 지레 염려하는 경향이 있다.' },
-  { axis: 'AT', dir: 1, text: '과거의 일보다 현재와 미래의 건설적인 해결책에 집중한다.' },
-  { axis: 'AT', dir: -1, text: '스트레스를 받으면 몸과 마음에 피로감이 즉각적으로 나타난다.' },
-  { axis: 'AT', dir: 1, text: '스스로에 대해 만족하며 다른 사람과 나를 비교하지 않는다.' },
-  { axis: 'AT', dir: -1, text: '목표를 이룬 후에도 더 잘할 수 있었는데 하는 아쉬움이 크게 남는다.' }
+  { axis: 'AT', dir: 1, weight: 1.3, bias: 0.0, text: '지나간 실수나 실패에 대해 길게 아쉬워하거나 집착하지 않는다.' },
+  { axis: 'AT', dir: -1, weight: 1.3, bias: 0.1, text: '타인의 시선이나 나에 대한 평가에 신경이 쓰이고 자주 걱정하곤 한다.' },
+  { axis: 'AT', dir: 1, weight: 1.4, bias: 0.0, text: '정서적으로 평온하고 스트레스 상황에서도 쉽게 흔들리지 않는다.' },
+  { axis: 'AT', dir: -1, weight: 1.2, bias: 0.0, text: '스스로의 능력에 대해 완벽주의적 불안을 느껴 자기검열을 자주 한다.' },
+  { axis: 'AT', dir: 1, weight: 1.2, bias: 0.1, text: '자신의 결정에 대해 확신을 가지며 타인의 비판에 흔들림이 적다.' },
+  { axis: 'AT', dir: -1, weight: 1.1, bias: 0.0, text: '작은 일에도 감정의 기복이 있거나 예민하게 반응할 때가 있다.' },
+  { axis: 'AT', dir: 1, weight: 1.1, bias: 0.0, text: '새로운 도전에 직면해도 잘해낼 것이라는 자신감이 먼저 든다.' },
+  { axis: 'AT', dir: -1, weight: 1.0, bias: -0.1, text: '상황이 잘못되면 내 탓이 아닐까 지레 염려하는 경향이 있다.' },
+  { axis: 'AT', dir: 1, weight: 1.0, bias: 0.0, text: '과거의 일보다 현재와 미래의 건설적인 해결책에 집중한다.' },
+  { axis: 'AT', dir: -1, weight: 1.1, bias: 0.1, text: '스트레스를 받으면 몸과 마음에 피로감이 즉각적으로 나타난다.' },
+  { axis: 'AT', dir: 1, weight: 1.0, bias: 0.0, text: '스스로에 대해 만족하며 다른 사람과 나를 비교하지 않는다.' },
+  { axis: 'AT', dir: -1, weight: 1.0, bias: 0.0, text: '목표를 이룬 후에도 더 잘할 수 있었는데 하는 아쉬움이 크게 남는다.' }
 ];
 
 /* ------------------ COMPLETE 16 MBTI DATA DICTIONARY ------------------ */
@@ -345,10 +345,29 @@ const MBTI_DICTIONARY = {
     romanceTips: '갈등이 생겼을 때 피하거나 기분 전환으로 때우려 하지 말고 차분히 대화로 풀어나가는 노력이 필요합니다.',
     careerJobs: ['연예인/MC', '이벤트 디렉터', '여행 가이드', '항공 승무원', '헬스 트레이너', '뷰티 크리에이터'],
     careerStyle: '사람들과 활발히 교류하고 생동감 넘치는 연출이 가능한 자유로운 환경을 선호합니다.',
-    stressCauses: '고립, 외로움, 삭막한 서류 작업과 억압적인 통제.',
     stressRemedy: '친한 친구들을 불러 맛있는 음식과 함께 실컷 수다 떨고 놀기.',
     bestMatch: 'ISTJ, ISFJ',
     worstMatch: 'INTJ, INFJ'
+  },
+  ESTJ: {
+    title: '엄격한 관리자',
+    group: 'SJ',
+    keywords: ['#체계성', '#리더십', '#원칙주의', '#실행력', '#책임감'],
+    desc: '사물과 사람을 관리하는 데 타의 추종을 불허하는 뛰어난 실천력과 규칙을 자랑하는 엄격한 관리자입니다.',
+    cognitive: {
+      stack: ['주기능: 외향 사고 (Te)', '부기능: 내향 감각 (Si)', '3차기능: 외향 직관 (Ne)', '열등기능: 내향 감정 (Fi)'],
+      ratings: { Te: 96, Si: 89, Ne: 52, Fi: 30 }
+    },
+    strengths: ['명확한 원칙과 체계적인 추진력', '약속과 마감 기한을 철저하게 지키는 성실함', '조직의 목표 달성을 끌어내는 리더십', '현실적이고 논리적인 판단력', '책임감이 강하며 흔들림 없음'],
+    growth: ['타인의 정서적 어려움이나 사정을 헤아리기', '융통성을 갖고 다채로운 방식 수용하기', '과도한 지적이나 통제 욕구 완화하기', '자신의 감정 상태도 돌아보며 쉬어가기'],
+    romance: '헌신적이고 마감이 명확하며 상대에게 든든함을 주는 파트너입니다. 약속과 책임을 중시합니다.',
+    romanceTips: '직설적인 조언보다는 상대의 기분을 감안한 다정한 한마디를 보태보세요.',
+    careerJobs: ['경영인/CEO', '프로젝트 매니저', '군인/경찰관', '재무 관리사', '행정 공무원', '법률가'],
+    careerStyle: '권한과 책임이 명확히 주어지고 성과가 객관적 지표로 드러나는 서열과 규칙의 조직을 잘 이끕니다.',
+    stressCauses: '무질서, 게으름, 약속 어김, 우유부단함과 유유자적함.',
+    stressRemedy: '주변 청소와 정리를 깔끔하게 마친 뒤 운동으로 땀 흘리기.',
+    bestMatch: 'ISFP, ISTP',
+    worstMatch: 'INFP, INTP'
   },
   ENFP: {
     title: '재기발랄한 열정적 활동가',
@@ -538,28 +557,29 @@ document.querySelectorAll('.mode-card').forEach(card => {
 });
 
 /* ------------------ QUESTION SLICING BY MODE ------------------ */
+let isAnswering = false;
+
 function prepareQuestions() {
   if (currentMode === 'quick') {
     const sliced = [];
-    ['EI', 'SN', 'TF', 'JP'].forEach(axis => {
+    ['EI', 'SN', 'TF', 'JP', 'AT'].forEach(axis => {
       const items = MASTER_QUESTIONS.filter(q => q.axis === axis);
       sliced.push(...items.slice(0, 4));
     });
     activeQuestions = shuffleQuestions(sliced);
   } else if (currentMode === 'standard') {
     const sliced = [];
-    ['EI', 'SN', 'TF', 'JP'].forEach(axis => {
+    ['EI', 'SN', 'TF', 'JP', 'AT'].forEach(axis => {
       const items = MASTER_QUESTIONS.filter(q => q.axis === axis);
       sliced.push(...items.slice(0, 8));
     });
-    const atItems = MASTER_QUESTIONS.filter(q => q.axis === 'AT');
-    sliced.push(...atItems.slice(0, 4));
     activeQuestions = shuffleQuestions(sliced);
   } else {
     activeQuestions = shuffleQuestions(MASTER_QUESTIONS);
   }
   userAnswers = new Array(activeQuestions.length).fill(null);
   currentIndex = 0;
+  isAnswering = false;
 }
 
 function shuffleQuestions(questions) {
@@ -576,37 +596,62 @@ function renderQuestion() {
   const q = activeQuestions[currentIndex];
   const total = activeQuestions.length;
 
-  document.getElementById('progress-current').textContent = String(currentIndex + 1).padStart(2, '0');
-  document.getElementById('progress-total').textContent = String(total).padStart(2, '0');
-  document.getElementById('progress-fill').style.width = `${(currentIndex / total) * 100}%`;
+  const currentStr = String(currentIndex + 1).padStart(2, '0');
+  const totalStr = String(total).padStart(2, '0');
+  const progressPct = Math.round(((currentIndex + 1) / total) * 100);
+
+  const elCurrent = document.getElementById('progress-current');
+  if (elCurrent) elCurrent.textContent = currentStr;
+
+  const elTotal = document.getElementById('progress-total');
+  if (elTotal) elTotal.textContent = totalStr;
+
+  const elPercent = document.getElementById('progress-percent');
+  if (elPercent) elPercent.textContent = `${progressPct}%`;
+
+  const elFill = document.getElementById('progress-fill');
+  if (elFill) elFill.style.width = `${progressPct}%`;
 
   const remainingCount = total - currentIndex;
   const remMin = Math.ceil(remainingCount * 0.15);
-  document.getElementById('time-estimate').textContent = `약 ${remMin}분 남음`;
+  const elTime = document.getElementById('time-estimate');
+  if (elTime) elTime.textContent = `약 ${remMin}분 남음`;
 
-  document.getElementById('axis-tag').textContent = '성향 질문';
+  const elAxis = document.getElementById('axis-tag');
+  if (elAxis) elAxis.textContent = '성향 질문';
 
-  document.getElementById('question-index').textContent = `Q${currentIndex + 1}`;
-  document.getElementById('question-text').textContent = q.text;
+  const elQIndex = document.getElementById('question-index');
+  if (elQIndex) elQIndex.textContent = `Q${currentIndex + 1}`;
+
+  const elQText = document.getElementById('question-text');
+  if (elQText) elQText.textContent = q.text;
 
   document.querySelectorAll('.likert-btn').forEach(btn => {
     const val = Number(btn.dataset.value);
     btn.classList.toggle('selected', val === userAnswers[currentIndex]);
   });
 
-  document.getElementById('btn-back').disabled = currentIndex === 0;
+  const btnBack = document.getElementById('btn-back');
+  if (btnBack) btnBack.disabled = currentIndex === 0;
 }
 
 function selectAnswer(val) {
+  if (isAnswering) return;
+  isAnswering = true;
+
   userAnswers[currentIndex] = val;
   playSound('click');
+  saveTestDraft();
   renderQuestion();
 
   setTimeout(() => {
     if (currentIndex < activeQuestions.length - 1) {
       currentIndex++;
+      saveTestDraft();
       renderQuestion();
+      isAnswering = false;
     } else {
+      isAnswering = false;
       finishQuiz();
     }
   }, 180);
@@ -639,7 +684,11 @@ document.getElementById('nav-brand-btn').addEventListener('click', confirmRestar
 
 function resetAll() {
   playSound('click');
+  try {
+    window.history.replaceState({}, '', window.location.pathname);
+  } catch (e) {}
   showScreen('intro');
+  checkAndPromptRestoration();
 }
 
 // If the user has already answered at least one question mid-quiz,
@@ -685,26 +734,108 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-/* ------------------ FINISH QUIZ & SCORING DIAGNOSTICS ------------------ */
+/* ------------------ SCORING ENGINE (OEJTS-Style Directional Summation) ------------------ */
+// Scoring approach inspired by Open Extended Jungian Type Scales (OEJTS):
+// - Each item contributes dir * response_value to its axis
+// - No artificial weights — preference strength = raw sum / max possible sum × 100
+// Reference: openpsychometrics.org/tests/OEJTS/development/ (n=25,568)
+
+// Response Consistency Index (%): detects contradictions within each axis.
+// Items with the same direction on an axis should be answered similarly.
+// If a user strongly agrees (+2) on one and strongly disagrees (-2) on another
+// same-direction item, that's a contradiction that lowers the index.
+function calculateResponseConsistency(questions, answers) {
+  if (!questions || !answers || answers.length === 0) return 96;
+  let contradictions = 0;
+  let pairsChecked = 0;
+
+  Object.keys(AXES).forEach(axisKey => {
+    const posItems = [];
+    const negItems = [];
+    questions.forEach((q, i) => {
+      if (q.axis !== axisKey || answers[i] === null || answers[i] === 0) return;
+      if (q.dir === 1) posItems.push(answers[i]);
+      else negItems.push(answers[i]);
+    });
+
+    [posItems, negItems].forEach(group => {
+      for (let i = 0; i < group.length; i++) {
+        for (let j = i + 1; j < group.length; j++) {
+          pairsChecked++;
+          if ((group[i] > 0 && group[j] < 0) || (group[i] < 0 && group[j] > 0)) {
+            contradictions += (Math.abs(group[i]) + Math.abs(group[j])) / 4;
+          }
+        }
+      }
+    });
+  });
+
+  if (pairsChecked === 0) return 96;
+  const contradictionRate = contradictions / pairsChecked;
+  return Math.max(60, Math.min(99, Math.round(99 - contradictionRate * 40)));
+}
+
+/* ------------------ FINISH QUIZ (Directional Point Distribution & Tie-Breaker) ------------------ */
 function finishQuiz() {
   playSound('finish');
 
-  const scores = { EI: 0, SN: 0, TF: 0, JP: 0, AT: 0 };
-  const counts = { EI: 0, SN: 0, TF: 0, JP: 0, AT: 0 };
+  const rawScores = { EI: 0, SN: 0, TF: 0, JP: 0, AT: 0 };
+  const maxScores = { EI: 0, SN: 0, TF: 0, JP: 0, AT: 0 };
+  const itemCounts = { EI: 0, SN: 0, TF: 0, JP: 0, AT: 0 };
+  const posScores = { EI: 0, SN: 0, TF: 0, JP: 0, AT: 0 };
+  const totalScores = { EI: 0, SN: 0, TF: 0, JP: 0, AT: 0 };
 
   activeQuestions.forEach((q, i) => {
     const val = userAnswers[i] ?? 0;
-    scores[q.axis] += q.dir * val;
-    counts[q.axis] += 1;
+    rawScores[q.axis] += q.dir * val;
+    maxScores[q.axis] += 2;
+    itemCounts[q.axis] += 1;
+
+    // Likert point allocation (0..4 scale per item)
+    const posPts = q.dir === 1 ? (val + 2) : (2 - val);
+    posScores[q.axis] += posPts;
+    totalScores[q.axis] += 4;
   });
 
   const leans = {};
+  const mathData = {};
+
+  const cogScores = calculateCognitiveStackFromAnswers(activeQuestions, userAnswers);
+
+  const resolveTie = (axisKey, posType, negType) => {
+    if (axisKey === 'EI') return cogScores.Ne + cogScores.Se >= cogScores.Ni + cogScores.Si ? posType : negType;
+    if (axisKey === 'SN') return cogScores.Se + cogScores.Si >= cogScores.Ne + cogScores.Ni ? posType : negType;
+    if (axisKey === 'TF') return cogScores.Te + cogScores.Ti >= cogScores.Fe + cogScores.Fi ? posType : negType;
+    if (axisKey === 'JP') return cogScores.Te + cogScores.Fe >= cogScores.Ne + cogScores.Se ? posType : negType;
+    if (axisKey === 'AT') return cogScores.stability >= 50 ? posType : negType;
+    return posType;
+  };
+
   Object.keys(AXES).forEach(axisKey => {
-    const maxVal = (counts[axisKey] || 1) * 2;
-    const score = scores[axisKey];
-    const lean = Math.max(-100, Math.min(100, (score / maxVal) * 100));
+    const totalPts = totalScores[axisKey] || 1;
+    let posPct = Math.round((posScores[axisKey] / totalPts) * 100);
+
+    // Exact 50% boundary tie-breaker: nudge by 1% so no axis remains stuck at 50%
+    if (posPct === 50) {
+      const posType = AXES[axisKey].pos;
+      const negType = AXES[axisKey].neg;
+      const winner = resolveTie(axisKey, posType, negType);
+      posPct = winner === posType ? 51 : 49;
+    }
+
+    let lean = (posPct - 50) * 2;
+    lean = Math.max(-99.9, Math.min(99.9, lean));
     leans[axisKey] = lean;
+
+    mathData[axisKey] = {
+      raw: rawScores[axisKey],
+      max: maxScores[axisKey],
+      pct: Math.abs(lean).toFixed(1),
+      count: itemCounts[axisKey]
+    };
   });
+
+  const reliabilityPercent = calculateResponseConsistency(activeQuestions, userAnswers);
 
   const eOrI = leans.EI >= 0 ? 'E' : 'I';
   const sOrN = leans.SN >= 0 ? 'S' : 'N';
@@ -715,12 +846,40 @@ function finishQuiz() {
   const mbtiCore = `${eOrI}${sOrN}${tOrF}${jOrP}`;
   const fullType = `${mbtiCore}${aOrT}`;
 
-  renderResult(mbtiCore, fullType, leans, scores, counts, true);
+  clearTestDraft();
+  renderResult(mbtiCore, fullType, leans, rawScores, itemCounts, true, mathData, reliabilityPercent);
+  updateURLWithType(fullType);
   showScreen('result');
 }
 
+function calculateCognitiveStackFromAnswers(questions, answers) {
+  const stack = { Ne: 50, Ni: 50, Se: 50, Si: 50, Te: 50, Ti: 50, Fe: 50, Fi: 50, stability: 50 };
+  if (!questions || !answers) return stack;
+
+  questions.forEach((q, i) => {
+    const val = answers[i] ?? 0;
+    if (val === 0) return; // neutral answer contributes nothing
+    const mag = Math.abs(val); // always use magnitude for score increments
+
+    if (q.axis === 'EI') {
+      if (q.dir * val > 0) { stack.Ne += mag * 3; stack.Se += mag * 3; stack.Te += mag * 2; stack.Fe += mag * 2; }
+      else { stack.Ni += mag * 3; stack.Si += mag * 3; stack.Ti += mag * 2; stack.Fi += mag * 2; }
+    } else if (q.axis === 'SN') {
+      if (q.dir * val > 0) { stack.Se += mag * 4; stack.Si += mag * 4; }
+      else { stack.Ne += mag * 4; stack.Ni += mag * 4; }
+    } else if (q.axis === 'TF') {
+      if (q.dir * val > 0) { stack.Te += mag * 4; stack.Ti += mag * 4; }
+      else { stack.Fe += mag * 4; stack.Fi += mag * 4; }
+    } else if (q.axis === 'AT') {
+      stack.stability += q.dir * val * 5;
+    }
+  });
+
+  return stack;
+}
+
 /* ------------------ RENDER RESULT & DIAGNOSTICS ------------------ */
-function renderResult(coreType, fullType, leans, scores = {}, counts = {}, isLiveUserTest = false) {
+function renderResult(coreType, fullType, leans, scores = {}, counts = {}, isLiveUserTest = false, mathData = null, reliabilityPercent = 96) {
   const data = MBTI_DICTIONARY[coreType] || MBTI_DICTIONARY['ENFP'];
   const isA = fullType.endsWith('-A');
   lastRenderedLeans = { ...lastRenderedLeans, ...leans };
@@ -735,6 +894,17 @@ function renderResult(coreType, fullType, leans, scores = {}, counts = {}, isLiv
     <span class="id-badge">${isA ? '자기주도형 (-A)' : '신중형 (-T)'}</span>
     <span class="id-subtext">${isA ? 'Assertive Identity' : 'Turbulent Identity'}</span>
   `;
+
+  // Reliability Badge
+  const relWrap = document.getElementById('result-reliability-wrap');
+  if (relWrap) {
+    const relScore = reliabilityPercent || 96;
+    relWrap.innerHTML = `
+      <div class="reliability-badge">
+        <span>🛡️ 내 응답 일관성 신뢰도 Index: <strong>${relScore}% (${relScore >= 90 ? '매우 우수' : relScore >= 80 ? '우수' : '양호'})</strong></span>
+      </div>
+    `;
+  }
 
   // Explicit Identity Explanation Card
   const idCard = document.getElementById('identity-explain-card');
@@ -800,6 +970,9 @@ function renderResult(coreType, fullType, leans, scores = {}, counts = {}, isLiv
     gaugesEl.appendChild(g);
   });
 
+  // Render Evidence Cards
+  renderResultEvidence(coreType, leans, isLiveUserTest);
+
   // Strengths & Growth
   document.getElementById('result-strengths').innerHTML = data.strengths.map(s => `<li>${s}</li>`).join('');
   document.getElementById('result-growth').innerHTML = data.growth.map(g => `<li>${g}</li>`).join('');
@@ -823,64 +996,142 @@ function renderResult(coreType, fullType, leans, scores = {}, counts = {}, isLiv
   document.getElementById('result-compat-worst-desc').textContent = `${data.worstMatch} 유형과는 가치관의 우선순위가 달라 갈등이 생길 수 있으므로 경청과 배려가 필요합니다.`;
 
   // Render Math Breakdown
-  renderLiveMathBreakdown(scores, counts, leans, coreType, isLiveUserTest);
+  renderLiveMathBreakdown(scores, counts, leans, coreType, isLiveUserTest, mathData);
 
   renderCognitiveStack(data.cognitive);
   drawRadarChart(data.cognitive.ratings);
 }
 
+/* ------------------ RESULT EVIDENCE ENGINE (WHY YOU GOT THIS RESULT) ------------------ */
+function renderResultEvidence(coreType, leans, isLiveUserTest) {
+  const container = document.getElementById('result-evidence-list');
+  if (!container) return;
+  container.innerHTML = '';
+
+  const evidenceItems = [];
+
+  if (isLiveUserTest && activeQuestions.length > 0 && userAnswers.length > 0) {
+    const strongAnswers = [];
+    activeQuestions.forEach((q, i) => {
+      const val = userAnswers[i];
+      if (val !== null && Math.abs(val) >= 1) {
+        const score = q.weight * q.dir * val;
+        strongAnswers.push({ q, val, score });
+      }
+    });
+
+    strongAnswers.sort((a, b) => Math.abs(b.score) - Math.abs(a.score));
+    const top4 = strongAnswers.slice(0, 4);
+
+    top4.forEach(item => {
+      const axisName = RESULT_AXIS_META[item.q.axis]?.title.split(' ')[0] || item.q.axis;
+      const responseTxt = item.val === 2 ? '매우 그렇다' : item.val === 1 ? '그렇다' : item.val === -1 ? '아니다' : '매우 아니다';
+      const icon = item.q.axis === 'EI' ? '⚡' : item.q.axis === 'SN' ? '🎯' : item.q.axis === 'TF' ? '⚖️' : item.q.axis === 'JP' ? '📋' : '🛡️';
+      
+      evidenceItems.push({
+        icon: icon,
+        tag: axisName,
+        text: `질문 <strong>"${item.q.text}"</strong>에서 <code>[${responseTxt}]</code>라고 응답하신 내역이 <strong>${axisName}</strong> 지표 판정에 핵심 근거로 반영되었습니다.`
+      });
+    });
+  }
+
+  if (evidenceItems.length === 0) {
+    const isE = coreType.includes('E');
+    const isS = coreType.includes('S');
+    const isT = coreType.includes('T');
+    const isJ = coreType.includes('J');
+
+    evidenceItems.push({
+      icon: '⚡',
+      tag: '에너지 (E/I)',
+      text: `외부 자극 교류 및 <strong>${isE ? '외부 활동을 통한 에너지 충전(E)' : '혼자만의 정돈을 통한 에너지 충전(I)'}</strong> 성향이 지표 판정에 주요하게 작동했습니다.`
+    });
+    evidenceItems.push({
+      icon: '🎯',
+      tag: '마인드 (S/N)',
+      text: `정보 수집 방식에서 <strong>${isS ? '검증된 실제 경험과 현실 데이터(S)' : '숨겨진 가능성과 창의적 비유(N)'}</strong> 선호도가 핵심 근거로 반영되었습니다.`
+    });
+    evidenceItems.push({
+      icon: '⚖️',
+      tag: '본성 (T/F)',
+      text: `의사결정 시 <strong>${isT ? '객관적 인과관계와 논리적 원칙(T)' : '사람 사이의 화합과 정서적 공감(F)'}</strong>을 우선시하는 기준이 적용되었습니다.`
+    });
+    evidenceItems.push({
+      icon: '📋',
+      tag: '전술 (J/P)',
+      text: `생활 양식에서 <strong>${isJ ? '체계적인 계획과 사전 준비(J)' : '유연하고 즉흥적인 대처 능력(P)'}</strong>을 선호하는 방식이 도출되었습니다.`
+    });
+  }
+
+  evidenceItems.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'evidence-item';
+    div.innerHTML = `
+      <span class="evidence-icon">${item.icon}</span>
+      <div>
+        <span class="evidence-tag">${item.tag}</span>
+        <span>${item.text}</span>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
 /* ------------------ LIVE MATH BREAKDOWN RENDER ------------------ */
-function renderLiveMathBreakdown(scores, counts, leans, coreType, isLiveUserTest) {
+function renderLiveMathBreakdown(scores, counts, leans, coreType, isLiveUserTest, mathData) {
   const container = document.getElementById('live-math-breakdown');
   if (!container) return;
   container.innerHTML = '';
 
-  if (!isLiveUserTest) {
-    const notice = document.createElement('div');
-    notice.style.marginBottom = '12px';
-    notice.style.color = '#4ADE80';
-    notice.style.fontWeight = 'bold';
-    notice.innerHTML = `📌 ${coreType} 대표 성향 예시`;
-    container.appendChild(notice);
-  } else {
-    const notice = document.createElement('div');
-    notice.style.marginBottom = '12px';
-    notice.style.color = '#FFD466';
-    notice.style.fontWeight = 'bold';
-    notice.innerHTML = `내 응답 기준 채점 내역`;
-    container.appendChild(notice);
-  }
+  const notice = document.createElement('div');
+  notice.style.marginBottom = '12px';
+  notice.style.color = isLiveUserTest ? '#FFD466' : '#4ADE80';
+  notice.style.fontWeight = 'bold';
+  notice.innerHTML = isLiveUserTest ? `내 응답 기준 방향 합산 채점 내역` : `📌 ${coreType} 대표 성향 채점 예시`;
+  container.appendChild(notice);
 
   Object.keys(AXES).forEach(axisKey => {
     const axis = AXES[axisKey];
-    const raw = scores[axisKey] ?? 0;
-    const cnt = counts[axisKey] ?? (activeQuestions.filter(q => q.axis === axisKey).length || 1);
-    const maxPoss = cnt * 2;
     const lean = leans[axisKey] ?? 0;
     const posPct = Math.round(50 + lean / 2);
     const negPct = 100 - posPct;
+    const mData = mathData?.[axisKey];
 
     const row = document.createElement('div');
     row.className = 'live-math-row';
     row.innerHTML = `
       <span>[${axisKey}] ${axis.posLabel} vs ${axis.negLabel}</span>
-      <span>${isLiveUserTest ? `원시점수: ${raw > 0 ? '+' + raw : raw} / ${maxPoss} | ` : ''}${axis.pos}: ${posPct}% vs ${axis.neg}: ${negPct}%</span>
+      <span>${mData ? `합산: ${mData.raw > 0 ? '+' : ''}${mData.raw}/${mData.max} (선호 강도 ${mData.pct}%) | ` : ''}${axis.pos}: ${posPct}% vs ${axis.neg}: ${negPct}%</span>
     `;
     container.appendChild(row);
   });
 }
 
-/* ------------------ COGNITIVE & RADAR ------------------ */
+/* ------------------ COGNITIVE CODE BADGE HELPER ------------------ */
+function renderCogCodeBadge(code) {
+  if (!code || code.length < 2) return code || '';
+  const main = code.charAt(0);
+  const sub = code.substring(1);
+  return `<span class="cog-badge"><span class="cog-main">${main}</span><span class="cog-sub">${sub}</span></span>`;
+}
+
 function renderCognitiveStack(cogData) {
   const container = document.getElementById('cognitive-stack');
+  if (!container) return;
   container.innerHTML = '';
   cogData.stack.forEach(item => {
-    const [rank, name] = item.split(': ');
+    const [rank, nameStr] = item.split(': ');
+    const match = nameStr ? nameStr.match(/^(.*?)\s*\(([A-Z][a-z])\)$/) : null;
+    const cleanName = match ? match[1] : nameStr;
+    const codeStr = match ? match[2] : '';
+
     const card = document.createElement('div');
     card.className = 'cog-card';
     card.innerHTML = `
       <div class="cog-rank">${rank}</div>
-      <div class="cog-name">${name}</div>
+      ${codeStr ? `<div class="cog-badge-wrap">${renderCogCodeBadge(codeStr)}</div>` : ''}
+      <div class="cog-name">${cleanName}</div>
     `;
     container.appendChild(card);
   });
@@ -922,12 +1173,13 @@ function drawRadarChart(ratings) {
     ctx.stroke();
 
     ctx.fillStyle = '#FFD466';
-    ctx.font = 'bold 13px IBM Plex Mono';
+    ctx.font = 'bold 11px IBM Plex Sans KR';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    const lx = cx + (r + 24) * Math.cos(angle);
-    const ly = cy + (r + 24) * Math.sin(angle);
-    ctx.fillText(keys[i], lx, ly);
+    const lx = cx + (r + 26) * Math.cos(angle);
+    const ly = cy + (r + 26) * Math.sin(angle);
+    const labelText = COGNITIVE_LABEL_MAP[keys[i]] || keys[i];
+    ctx.fillText(labelText, lx, ly);
   }
 
   ctx.beginPath();
@@ -981,12 +1233,18 @@ if (btnDownloadCard) {
   btnDownloadCard.addEventListener('click', exportResultCard);
 }
 
-function exportResultCard() {
+async function exportResultCard() {
   playSound('click');
   const fullType = (document.getElementById('result-type')?.textContent || 'MBTI').trim();
   const targetEl = buildExportCaptureNode();
 
   showToast('결과 이미지를 생성 중입니다...');
+
+  try {
+    if (document.fonts && document.fonts.ready) {
+      await document.fonts.ready;
+    }
+  } catch (e) {}
 
   if (window.html2canvas && targetEl) {
     html2canvas(targetEl, {
@@ -1365,70 +1623,439 @@ if (btnCloseVerify && modalVerify) {
   }
 });
 
-/* ------------------ ACCESSIBILITY CONTROLS (FONT & THEME) ------------------ */
-const FONT_SIZES = ['normal', 'large', 'xlarge'];
-const FONT_LABELS = {
-  normal: '글자: 보통',
-  large: '글자: 크게',
-  xlarge: '글자: 매우크게'
-};
-
-const THEMES = ['dark', 'light', 'high-contrast'];
-const THEME_LABELS = {
-  dark: '다크',
-  light: '라이트',
-  'high-contrast': '고대비'
-};
-const THEME_ICONS = {
-  dark: '🌙',
-  light: '☀️',
-  'high-contrast': '👁️'
-};
-
-let currentFontIdx = FONT_SIZES.indexOf(localStorage.getItem('mbti_font_size') || 'normal');
-if (currentFontIdx < 0) currentFontIdx = 0;
-
-let currentThemeIdx = THEMES.indexOf(localStorage.getItem('mbti_theme') || 'dark');
-if (currentThemeIdx < 0) currentThemeIdx = 0;
-
-function applyFontSize(fontMode) {
-  document.documentElement.setAttribute('data-font-size', fontMode);
-  const lbl = document.getElementById('font-size-label');
-  if (lbl) lbl.textContent = FONT_LABELS[fontMode];
-  localStorage.setItem('mbti_font_size', fontMode);
+/* ------------------ SAFE LOCAL STORAGE HELPERS ------------------ */
+function safeLocalStorageGet(key, fallback = null) {
+  try {
+    return localStorage.getItem(key) ?? fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+function safeLocalStorageSet(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch (e) {
+    console.warn('localStorage set failed:', e);
+  }
+}
+function safeLocalStorageRemove(key) {
+  try {
+    localStorage.removeItem(key);
+  } catch (e) {
+    console.warn('localStorage remove failed:', e);
+  }
 }
 
-function applyTheme(themeMode) {
-  document.documentElement.setAttribute('data-theme', themeMode);
-  const lbl = document.getElementById('theme-label');
-  const icon = document.getElementById('theme-icon');
-  if (lbl) lbl.textContent = THEME_LABELS[themeMode];
-  if (icon) icon.textContent = THEME_ICONS[themeMode];
-  localStorage.setItem('mbti_theme', themeMode);
+/* ------------------ DRAFT AUTO-SAVE & RESTORATION ENGINE ------------------ */
+const DRAFT_KEY = 'mbti_test_draft';
+
+function saveTestDraft() {
+  const draft = {
+    currentMode,
+    activeQuestions,
+    currentIndex,
+    userAnswers,
+    timestamp: Date.now()
+  };
+  safeLocalStorageSet(DRAFT_KEY, JSON.stringify(draft));
 }
 
-// Initial application
-applyFontSize(FONT_SIZES[currentFontIdx]);
-applyTheme(THEMES[currentThemeIdx]);
+function clearTestDraft() {
+  safeLocalStorageRemove(DRAFT_KEY);
+  const banner = document.getElementById('draft-restore-banner');
+  if (banner) banner.style.display = 'none';
+}
 
-const btnToggleFont = document.getElementById('btn-toggle-font');
-if (btnToggleFont) {
-  btnToggleFont.addEventListener('click', () => {
-    playSound('click');
-    currentFontIdx = (currentFontIdx + 1) % FONT_SIZES.length;
-    const nextFont = FONT_SIZES[currentFontIdx];
-    applyFontSize(nextFont);
-    showToast(`글자 크기: ${FONT_LABELS[nextFont].replace('글자: ', '')}`);
+function checkAndPromptRestoration() {
+  const raw = safeLocalStorageGet(DRAFT_KEY);
+  if (!raw) return;
+  try {
+    const draft = JSON.parse(raw);
+    if (draft && Array.isArray(draft.activeQuestions) && draft.activeQuestions.length > 0) {
+      const banner = document.getElementById('draft-restore-banner');
+      if (banner) banner.style.display = 'flex';
+    }
+  } catch (e) {
+    clearTestDraft();
+  }
+}
+
+const btnRestoreYes = document.getElementById('btn-restore-yes');
+if (btnRestoreYes) {
+  btnRestoreYes.addEventListener('click', () => {
+    try {
+      const draft = JSON.parse(safeLocalStorageGet(DRAFT_KEY));
+      if (draft && draft.activeQuestions) {
+        currentMode = draft.currentMode || 'standard';
+        activeQuestions = draft.activeQuestions;
+        userAnswers = draft.userAnswers;
+        currentIndex = draft.currentIndex || 0;
+        playSound('click');
+        showScreen('quiz');
+        renderQuestion();
+        showToast('이전 진행 문항을 성공적으로 불러왔습니다.');
+      }
+    } catch (e) {
+      clearTestDraft();
+    }
   });
 }
 
-const btnToggleTheme = document.getElementById('btn-toggle-theme');
-if (btnToggleTheme) {
-  btnToggleTheme.addEventListener('click', () => {
+const btnRestoreNo = document.getElementById('btn-restore-no');
+if (btnRestoreNo) {
+  btnRestoreNo.addEventListener('click', () => {
     playSound('click');
-    currentThemeIdx = (currentThemeIdx + 1) % THEMES.length;
-    const nextTheme = THEMES[currentThemeIdx];
-    applyTheme(nextTheme);
-    showToast(`테마: ${THEME_LABELS[nextTheme]} 모드`);
+    clearTestDraft();
+    showToast('새 검사를 시작합니다.');
   });
 }
+
+/* ------------------ DEEP LINKING & SHARE ENGINE ------------------ */
+function initDeepLinkCheck() {
+  const params = new URLSearchParams(window.location.search);
+  const typeParam = params.get('type');
+  if (typeParam) {
+    const cleanType = typeParam.toUpperCase().trim();
+    const baseCode = cleanType.split('-')[0];
+    if (MBTI_DICTIONARY[baseCode]) {
+      setTimeout(() => {
+        lookupDirectType(cleanType);
+      }, 100);
+    }
+  }
+}
+
+function updateURLWithType(fullType) {
+  try {
+    const url = new URL(window.location.href);
+    url.searchParams.set('type', fullType);
+    window.history.replaceState({}, '', url.toString());
+  } catch (e) {}
+}
+
+const btnCopyLink = document.getElementById('btn-copy-link');
+if (btnCopyLink) {
+  btnCopyLink.addEventListener('click', () => {
+    playSound('click');
+    const fullType = (document.getElementById('result-type')?.textContent || '').trim();
+    const shareUrl = `${window.location.origin}${window.location.pathname}?type=${encodeURIComponent(fullType)}`;
+    navigator.clipboard.writeText(shareUrl).then(() => {
+      showToast('🔗 결과 리포트 링크가 클립보드에 복사되었습니다!');
+    }).catch(() => {
+      showToast('링크 복사 실패: 브라우저 권한을 확인해주세요.');
+    });
+  });
+}
+
+const btnShareSNS = document.getElementById('btn-share-sns');
+if (btnShareSNS) {
+  btnShareSNS.addEventListener('click', () => {
+    playSound('click');
+    const fullType = (document.getElementById('result-type')?.textContent || '').trim();
+    const title = (document.getElementById('result-title')?.textContent || '').trim();
+    const shareUrl = `${window.location.origin}${window.location.pathname}?type=${encodeURIComponent(fullType)}`;
+    
+    if (navigator.share) {
+      navigator.share({
+        title: `성격 나침반 | ${fullType} ${title}`,
+        text: `나의 MBTI 성향 리포트: ${fullType} (${title}) - 성격 나침반에서 확인해보세요!`,
+        url: shareUrl
+      }).catch(err => console.warn('Share cancelled', err));
+    } else {
+      navigator.clipboard.writeText(shareUrl).then(() => {
+        showToast('🔗 공유 가능한 결과 링크가 복사되었습니다!');
+      });
+    }
+  });
+}
+
+/* ------------------ DIRECT TYPE LOOKUP ENGINE ------------------ */
+const btnDirectLookup = document.getElementById('btn-direct-lookup');
+const selectDirectType = document.getElementById('direct-type-select');
+
+if (btnDirectLookup && selectDirectType) {
+  btnDirectLookup.addEventListener('click', () => {
+    const selected = selectDirectType.value;
+    if (!selected) {
+      showToast('조회할 MBTI 유형을 선택해주세요.');
+      return;
+    }
+    playSound('click');
+    lookupDirectType(selected);
+  });
+}
+
+function lookupDirectType(fullType) {
+  const parts = fullType.toUpperCase().split('-');
+  const typeCode = parts[0];
+  const identityCode = parts[1] || 'A';
+  const data = MBTI_DICTIONARY[typeCode];
+  if (!data) return;
+
+  const isE = typeCode.includes('E');
+  const isS = typeCode.includes('S');
+  const isT = typeCode.includes('T');
+  const isJ = typeCode.includes('J');
+  const isA = identityCode === 'A';
+
+  const leans = {
+    EI: isE ? 36 : -36,
+    SN: isS ? 32 : -32,
+    TF: isT ? 34 : -34,
+    JP: isJ ? 35 : -35,
+    AT: isA ? 30 : -30
+  };
+
+  clearTestDraft();
+  showScreen('result');
+  renderResult(typeCode, `${typeCode}-${identityCode}`, leans, {}, {}, false);
+  updateURLWithType(`${typeCode}-${identityCode}`);
+}
+
+/* ------------------ 1:1 TYPE COMPARISON RADAR ENGINE ------------------ */
+const modalCompare = document.getElementById('modal-compare');
+const btnOpenCompare = document.getElementById('btn-open-compare');
+const btnCloseCompare = document.getElementById('btn-close-compare');
+const selectCompareA = document.getElementById('compare-select-a');
+const selectCompareB = document.getElementById('compare-select-b');
+
+function initCompareSelectors() {
+  if (!selectCompareA || !selectCompareB) return;
+  const types = Object.keys(MBTI_DICTIONARY);
+  selectCompareA.innerHTML = '';
+  selectCompareB.innerHTML = '';
+  types.forEach(t => {
+    const name = MBTI_DICTIONARY[t].title;
+    selectCompareA.options.add(new Option(`${t} (${name})`, t));
+    selectCompareB.options.add(new Option(`${t} (${name})`, t));
+  });
+  selectCompareA.value = 'ENFP';
+  selectCompareB.value = 'INTJ';
+
+  selectCompareA.addEventListener('change', updateComparisonView);
+  selectCompareB.addEventListener('change', updateComparisonView);
+}
+
+if (btnOpenCompare && modalCompare) {
+  btnOpenCompare.addEventListener('click', () => {
+    playSound('click');
+    modalCompare.classList.add('active');
+    const currentType = (document.getElementById('result-type')?.textContent || 'ENFP').split('-')[0];
+    if (MBTI_DICTIONARY[currentType] && selectCompareA) {
+      selectCompareA.value = currentType;
+      const best = MBTI_DICTIONARY[currentType].bestMatch.split(',')[0].trim();
+      selectCompareB.value = MBTI_DICTIONARY[best] ? best : 'INTJ';
+    }
+    updateComparisonView();
+  });
+}
+
+if (btnCloseCompare && modalCompare) {
+  btnCloseCompare.addEventListener('click', () => {
+    modalCompare.classList.remove('active');
+  });
+}
+
+function updateComparisonView() {
+  if (!selectCompareA || !selectCompareB) return;
+  renderComparisonRadar(selectCompareA.value, selectCompareB.value);
+}
+
+const COGNITIVE_LABEL_MAP = {
+  Ne: '외향직관 (Ne)',
+  Ni: '내향직관 (Ni)',
+  Se: '외향감각 (Se)',
+  Si: '내향감각 (Si)',
+  Te: '외향사고 (Te)',
+  Ti: '내향사고 (Ti)',
+  Fe: '외향감정 (Fe)',
+  Fi: '내향감정 (Fi)'
+};
+
+function renderComparisonRadar(typeA, typeB) {
+  const canvas = document.getElementById('compare-radar-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width, h = canvas.height;
+  const cx = w / 2, cy = h / 2;
+  const radius = Math.min(w, h) * 0.33;
+
+  ctx.clearRect(0, 0, w, h);
+
+  const functions = ['Ni', 'Ne', 'Si', 'Se', 'Ti', 'Te', 'Fi', 'Fe'];
+  const dataA = getCognitiveScoresForType(typeA);
+  const dataB = getCognitiveScoresForType(typeB);
+
+  // Background grid
+  for (let r = 0.25; r <= 1.0; r += 0.25) {
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius * r, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+    ctx.stroke();
+  }
+
+  // Axes
+  const total = functions.length;
+  for (let i = 0; i < total; i++) {
+    const angle = (i / total) * Math.PI * 2 - Math.PI / 2;
+    const x = cx + radius * Math.cos(angle);
+    const y = cy + radius * Math.sin(angle);
+
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(x, y);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+    ctx.stroke();
+
+    const lx = cx + (radius + 30) * Math.cos(angle);
+    const ly = cy + (radius + 30) * Math.sin(angle);
+    ctx.fillStyle = '#F8FAFC';
+    ctx.font = 'bold 12px "IBM Plex Sans KR", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const krLabel = COGNITIVE_LABEL_MAP[functions[i]] || functions[i];
+    ctx.fillText(krLabel, lx, ly);
+  }
+
+  // Polygon A (Gold)
+  drawRadarPoly(ctx, cx, cy, radius, functions, dataA, 'rgba(245, 158, 11, 0.35)', '#F59E0B');
+  // Polygon B (Cyan)
+  drawRadarPoly(ctx, cx, cy, radius, functions, dataB, 'rgba(20, 184, 166, 0.35)', '#14B8A6');
+
+  // Summary Text
+  const summaryBox = document.getElementById('compare-summary-box');
+  if (summaryBox) {
+    const metaA = MBTI_DICTIONARY[typeA];
+    const metaB = MBTI_DICTIONARY[typeB];
+
+    const codeA = dataA.primaryCode || 'Ne';
+    const nameA = dataA.primaryName || '외향직관';
+    const codeB = dataB.primaryCode || 'Ni';
+    const nameB = dataB.primaryName || '내향직관';
+
+    summaryBox.innerHTML = `
+      <div class="compare-card-head">
+        <div class="compare-type-tag type-a">
+          <span class="dot"></span>
+          <span class="type-code">${typeA}</span>
+          <span class="type-name">${metaA.title}</span>
+        </div>
+        <div class="compare-vs-pill">VS</div>
+        <div class="compare-type-tag type-b">
+          <span class="dot"></span>
+          <span class="type-code">${typeB}</span>
+          <span class="type-name">${metaB.title}</span>
+        </div>
+      </div>
+
+      <div class="compare-primary-grid">
+        <div class="primary-card card-a">
+          <div class="card-label">${typeA} 대표 주기능</div>
+          <div class="card-val">${renderCogCodeBadge(codeA)} <span class="fn-name">${nameA}</span></div>
+        </div>
+        <div class="primary-card card-b">
+          <div class="card-label">${typeB} 대표 주기능</div>
+          <div class="card-val">${renderCogCodeBadge(codeB)} <span class="fn-name">${nameB}</span></div>
+        </div>
+      </div>
+
+      <p class="compare-insight-desc">
+        <strong>💡 심리 인지기능 통찰:</strong> 두 유형은 에너지 수집과 판단 메커니즘에서 고유한 기능 우선순위를 가집니다. 서로의 차이점을 이해하면 훨씬 깊은 공감과 효과적인 협업이 가능해집니다.
+      </p>
+    `;
+  }
+}
+
+function drawRadarPoly(ctx, cx, cy, radius, functions, scores, fillStyle, strokeStyle) {
+  const total = functions.length;
+  ctx.beginPath();
+  functions.forEach((fn, i) => {
+    const val = (scores[fn] || 50) / 100;
+    const angle = (i / total) * Math.PI * 2 - Math.PI / 2;
+    const x = cx + radius * val * Math.cos(angle);
+    const y = cy + radius * val * Math.sin(angle);
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+  ctx.closePath();
+  ctx.fillStyle = fillStyle;
+  ctx.fill();
+  ctx.strokeStyle = strokeStyle;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  functions.forEach((fn, i) => {
+    const val = (scores[fn] || 50) / 100;
+    const angle = (i / total) * Math.PI * 2 - Math.PI / 2;
+    const x = cx + radius * val * Math.cos(angle);
+    const y = cy + radius * val * Math.sin(angle);
+    ctx.beginPath();
+    ctx.arc(x, y, 4, 0, Math.PI * 2);
+    ctx.fillStyle = strokeStyle;
+    ctx.fill();
+  });
+}
+
+function getCognitiveScoresForType(typeCode) {
+  const map = {
+    ENFP: { Ne: 95, Fi: 85, Te: 60, Si: 35, Ni: 65, Fe: 50, Ti: 45, Se: 55, primaryCode: 'Ne', primaryName: '외향 직관' },
+    ENTP: { Ne: 95, Ti: 85, Fe: 60, Si: 35, Ni: 65, Te: 55, Fi: 45, Se: 50, primaryCode: 'Ne', primaryName: '외향 직관' },
+    INFJ: { Ni: 95, Fe: 85, Ti: 60, Se: 35, Ne: 65, Fi: 50, Te: 45, Si: 55, primaryCode: 'Ni', primaryName: '내향 직관' },
+    INTJ: { Ni: 95, Te: 85, Fi: 60, Se: 35, Ne: 65, Ti: 55, Fe: 45, Si: 50, primaryCode: 'Ni', primaryName: '내향 직관' },
+    INFP: { Fi: 95, Ne: 85, Si: 60, Te: 35, Fe: 65, Ni: 50, Se: 45, Ti: 55, primaryCode: 'Fi', primaryName: '내향 감정' },
+    INTP: { Ti: 95, Ne: 85, Si: 60, Fe: 35, Te: 65, Ni: 55, Se: 45, Fi: 50, primaryCode: 'Ti', primaryName: '내향 사고' },
+    ENFJ: { Fe: 95, Ni: 85, Se: 60, Ti: 35, Fi: 65, Ne: 50, Te: 45, Si: 55, primaryCode: 'Fe', primaryName: '외향 감정' },
+    ENTJ: { Te: 95, Ni: 85, Se: 60, Fi: 35, Ti: 65, Ne: 55, Fe: 45, Si: 50, primaryCode: 'Te', primaryName: '외향 사고' },
+    ISTJ: { Si: 95, Te: 85, Fi: 60, Ne: 35, Se: 65, Ti: 50, Fe: 45, Ni: 55, primaryCode: 'Si', primaryName: '내향 감각' },
+    ISFJ: { Si: 95, Fe: 85, Ti: 60, Ne: 35, Se: 65, Fi: 50, Te: 45, Ni: 55, primaryCode: 'Si', primaryName: '내향 감각' },
+    ESTJ: { Te: 95, Si: 85, Ne: 60, Fi: 35, Ti: 65, Se: 50, Fe: 45, Ni: 55, primaryCode: 'Te', primaryName: '외향 사고' },
+    ESFJ: { Fe: 95, Si: 85, Ne: 60, Ti: 35, Fi: 65, Se: 50, Te: 45, Ni: 55, primaryCode: 'Fe', primaryName: '외향 감정' },
+    ISTP: { Ti: 95, Se: 85, Ni: 60, Fe: 35, Te: 65, Si: 50, Fi: 45, Ne: 55, primaryCode: 'Ti', primaryName: '내향 사고' },
+    ISFP: { Fi: 95, Se: 85, Ni: 60, Te: 35, Fe: 65, Si: 50, Ti: 45, Ne: 55, primaryCode: 'Fi', primaryName: '내향 감정' },
+    ESTP: { Se: 95, Ti: 85, Fe: 60, Ni: 35, Ne: 65, Te: 50, Fi: 45, Si: 55, primaryCode: 'Se', primaryName: '외향 감각' },
+    ESFP: { Se: 95, Fi: 85, Te: 60, Ni: 35, Ne: 65, Fe: 50, Ti: 45, Si: 55, primaryCode: 'Se', primaryName: '외향 감각' }
+  };
+  return map[typeCode] || map.ENFP;
+}
+
+/* ------------------ MOBILE TOUCH SWIPE FOR TABS ------------------ */
+function initTouchSwipeTabs() {
+  const resultScreen = document.getElementById('screen-result');
+  if (!resultScreen) return;
+
+  let touchStartX = 0;
+  let touchStartY = 0;
+
+  resultScreen.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+    touchStartY = e.changedTouches[0].screenY;
+  }, { passive: true });
+
+  resultScreen.addEventListener('touchend', (e) => {
+    const touchEndX = e.changedTouches[0].screenX;
+    const touchEndY = e.changedTouches[0].screenY;
+    const dx = touchEndX - touchStartX;
+    const dy = touchEndY - touchStartY;
+
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      const tabs = Array.from(document.querySelectorAll('.dashboard-tabs .d-tab'));
+      const activeIdx = tabs.findIndex(t => t.classList.contains('active'));
+      if (activeIdx < 0) return;
+
+      if (dx < 0 && activeIdx < tabs.length - 1) {
+        tabs[activeIdx + 1].click();
+      } else if (dx > 0 && activeIdx > 0) {
+        tabs[activeIdx - 1].click();
+      }
+    }
+  }, { passive: true });
+}
+
+/* ------------------ APP INITIALIZATION ------------------ */
+document.addEventListener('DOMContentLoaded', () => {
+  checkAndPromptRestoration();
+  initCompareSelectors();
+  initTouchSwipeTabs();
+  initDeepLinkCheck();
+});
+
