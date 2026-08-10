@@ -56,26 +56,36 @@
     <!-- ===================== INTRO ===================== -->
     <section id="screen-intro" class="screen active">
       <div class="hero-section">
-        <div class="compass-hero-wrap">
-          <div class="compass-glow"></div>
-          <svg viewBox="0 0 200 200" class="compass" id="compass-intro">
-            <circle cx="100" cy="100" r="94" class="dial-ring-outer" />
-            <circle cx="100" cy="100" r="82" class="dial-ring-inner" />
-            <g class="ticks"></g>
-            <text x="100" y="24" class="dial-label">N</text>
-            <text x="100" y="186" class="dial-label">S</text>
-            <text x="14" y="104" class="dial-label">W</text>
-            <text x="186" y="104" class="dial-label">E</text>
-            <g id="needle-intro" class="needle-group">
-              <line x1="100" y1="100" x2="100" y2="28" class="needle needle-gold" />
-              <line x1="100" y1="100" x2="100" y2="172" class="needle needle-teal" />
-              <circle cx="100" cy="100" r="7" class="needle-hub" />
-            </g>
-          </svg>
-        </div>
+        <div class="hero-header-split">
+          <div class="compass-hero-wrap">
+            <div class="compass-glow"></div>
+            <svg viewBox="0 0 200 200" class="compass" id="compass-intro">
+              <circle cx="100" cy="100" r="94" class="dial-ring-outer" />
+              <circle cx="100" cy="100" r="82" class="dial-ring-inner" />
+              <g class="ticks"></g>
+              <text x="100" y="24" class="dial-label">N</text>
+              <text x="100" y="186" class="dial-label">S</text>
+              <text x="14" y="104" class="dial-label">W</text>
+              <text x="186" y="104" class="dial-label">E</text>
+              <g id="needle-intro" class="needle-group">
+                <line x1="100" y1="100" x2="100" y2="28" class="needle needle-gold" />
+                <line x1="100" y1="100" x2="100" y2="172" class="needle needle-teal" />
+                <circle cx="100" cy="100" r="7" class="needle-hub" />
+              </g>
+            </svg>
+          </div>
 
-        <div class="hero-badge">
-          <span class="pulse-dot"></span> 약 5분 · OEJTS 학술 모델 기반 MBTI 성향 검사
+          <div class="hero-text-block">
+            <div class="hero-badge">
+              <span class="pulse-dot"></span> 약 5분 · OEJTS 학술 모델 기반 MBTI 성향 검사
+            </div>
+
+            <h1 class="hero-title"><span class="gradient-text">성격 나침반</span></h1>
+
+            <p class="hero-subtitle">
+              오픈소스 심리측정 모델(OEJTS) 기반으로 나의 성향 방향과 8대 심리 인지기능, 강점, 커리어 힌트를 한 번에 정리해드립니다.
+            </p>
+          </div>
         </div>
 
         <!-- Draft Restore Banner -->
@@ -89,12 +99,6 @@
             <button class="btn-sm btn-ghost" id="btn-restore-no">새로 하기</button>
           </div>
         </div>
-
-        <h1 class="hero-title"><span class="gradient-text">성격 나침반</span></h1>
-
-        <p class="hero-subtitle">
-          오픈소스 심리측정 모델(OEJTS) 기반으로 나의 성향 방향과 8대 심리 인지기능, 강점, 커리어 힌트를 한 번에 정리해드립니다.
-        </p>
 
         <!-- Test Mode Cards -->
         <div class="mode-section">
@@ -148,10 +152,13 @@
 
         <!-- Direct Type Lookup Box -->
         <div class="direct-lookup-card">
-          <div class="direct-lookup-title">💡 이미 내 MBTI를 알고 계신가요?</div>
+          <div class="direct-lookup-head">
+            <span class="direct-icon">💡</span>
+            <span class="direct-lookup-title">이미 내 MBTI를 알고 계신가요?</span>
+          </div>
           <div class="direct-lookup-row">
             <select id="direct-type-select" class="type-select-dropdown" aria-label="MBTI 유형 선택">
-              <option value="">MBTI 유형 즉시 선택 (16가지)</option>
+              <option value="">16가지 MBTI 유형 즉시 선택</option>
               <option value="ENFP-A">ENFP-A (재기발랄한 활동가 - 자기주도형)</option>
               <option value="ENFP-T">ENFP-T (재기발랄한 활동가 - 신중형)</option>
               <option value="ENTP-A">ENTP-A (뜨거운 논쟁을 즐기는 변론가 - 자기주도형)</option>
@@ -185,7 +192,13 @@
               <option value="ESFP-A">ESFP-A (자유로운 영혼의 연예인 - 자기주도형)</option>
               <option value="ESFP-T">ESFP-T (자유로운 영혼의 연예인 - 신중형)</option>
             </select>
-            <button class="btn-secondary btn-direct" id="btn-direct-lookup">리포트 바로보기</button>
+            <button class="btn-direct" id="btn-direct-lookup">
+              <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <span>리포트 바로보기</span>
+            </button>
           </div>
         </div>
 
