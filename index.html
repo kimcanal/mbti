@@ -378,9 +378,19 @@
           </div>
 
           <div class="dash-card result-evidence-card">
-            <div class="dash-card-title">🔍 내 응답 기반 성향 핵심 도출 근거 (Why You Got This Result)</div>
-            <p class="dash-card-sub">응답한 질문 중 성향 판정에 결정적인 영향을 준 주요 답변 내역입니다.</p>
-            <div class="evidence-list" id="result-evidence-list"></div>
+            <div class="evidence-card-head" id="btn-toggle-evidence" role="button" tabindex="0" aria-expanded="false">
+              <div class="evidence-title-block">
+                <div class="dash-card-title">🔍 내 응답 기반 성향 핵심 도출 근거</div>
+                <p class="dash-card-sub" style="margin:0;">응답한 질문 중 성향 판정에 결정적인 영향을 준 주요 답변 내역입니다.</p>
+              </div>
+              <div class="btn-evidence-toggle">
+                <span class="toggle-lbl">상세 보기</span>
+                <span class="toggle-arrow">▼</span>
+              </div>
+            </div>
+            <div class="evidence-collapse-body" id="evidence-collapse-body" style="display: none;">
+              <div class="evidence-list" id="result-evidence-list"></div>
+            </div>
           </div>
 
           <div class="dash-card result-gauges-card">
@@ -396,10 +406,10 @@
             <p class="dash-card-sub">카를 융의 심리학적 유형론에 기반한 인지기능 발달 스펙트럼입니다.</p>
 
             <div class="radar-box">
-              <canvas id="radar-canvas" width="360" height="360"></canvas>
+              <canvas id="radar-canvas" width="400" height="310"></canvas>
             </div>
 
-            <div class="cognitive-grid" id="cognitive-stack"></div>
+            <div class="top-cognitive-summary" id="top-cognitive-summary"></div>
           </div>
         </div>
 
@@ -582,7 +592,7 @@
         </div>
 
         <div class="radar-box compare-radar-box">
-          <canvas id="compare-radar-canvas" width="380" height="380"></canvas>
+          <canvas id="compare-radar-canvas" width="400" height="310"></canvas>
         </div>
 
         <div id="compare-summary-box" class="compare-summary-box"></div>

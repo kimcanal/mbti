@@ -1009,8 +1009,8 @@ function renderResult(coreType, fullType, leans, scores = {}, counts = {}, isLiv
           <span class="pole-num">${posPercent}%</span>
         </div>
         <div class="pole-side right ${!isPos ? 'active' : ''}">
-          <span class="pole-num">${negPercent}%</span>
           <span class="pole-name">${meta.negName}</span>
+          <span class="pole-num">${negPercent}%</span>
         </div>
       </div>
       <div class="gauge-16p-bar-wrap">
@@ -1052,6 +1052,7 @@ function renderResult(coreType, fullType, leans, scores = {}, counts = {}, isLiv
 
   renderCognitiveStack(data.cognitive);
   drawRadarChart(data.cognitive.ratings);
+  renderTopCognitiveSummary(data.cognitive.ratings);
 }
 
 /* ------------------ RESULT EVIDENCE ENGINE (WHY YOU GOT THIS RESULT) ------------------ */
@@ -1128,6 +1129,17 @@ function renderResultEvidence(coreType, leans, isLiveUserTest) {
     `;
     container.appendChild(div);
   });
+
+  // Reset evidence collapse state on new result render
+  const btnToggle = document.getElementById('btn-toggle-evidence');
+  const collapseBody = document.getElementById('evidence-collapse-body');
+  if (btnToggle && collapseBody) {
+    collapseBody.style.display = 'none';
+    btnToggle.classList.remove('expanded');
+    btnToggle.setAttribute('aria-expanded', 'false');
+    const lbl = btnToggle.querySelector('.toggle-lbl');
+    if (lbl) lbl.textContent = '상세 보기';
+  }
 }
 
 /* ------------------ LIVE MATH BREAKDOWN RENDER ------------------ */
@@ -1189,19 +1201,106 @@ function renderCognitiveStack(cogData) {
   });
 }
 
+const COGNITIVE_DESCRIPTIONS = {
+  Ne: '새로운 가능성과 무궁무진한 아이디어를 빠르게 연결하고 탐색하는 발상력',
+  Ni: '본질을 꿰뚫어 보고 사물의 깊은 통찰과 미래 청사진을 도출하는 혜안',
+  Se: '현재 오감 자극과 현실 데이터에 민첩하고 즉각적으로 대처하는 현장 감각',
+  Si: '과거 경험과 구체적 리얼 데이터를 기억하고 안정적으로 체계화하는 정밀함',
+  Te: '목표 달성을 위해 객관적 논리와 효율적 시스템을 구축하는 실행력',
+  Ti: '사물의 근본 원리와 논리적 메커니즘을 엄밀하게 분석하고 가다듬는 사색력',
+  Fe: '타인의 감정과 분위기를 빠르게 파악하고 정서적 조화를 이끄는 공감력',
+  Fi: '자신만의 고유한 내면 가치관과 정서적 진정성을 깊이 탐구하는 신념'
+};
+
+function renderTopCognitiveSummary(ratings) {
+  const container = document.getElementById('top-cognitive-summary');
+  if (!container) return;
+  container.innerHTML = '';
+
+  if (!ratings) return;
+
+  const sortedKeys = Object.keys(ratings).sort((a, b) => (ratings[b] || 0) - (ratings[a] || 0));
+  const top3 = sortedKeys.slice(0, 3);
+  const rankLabels = ['1위 · 핵심 주기능', '2위 · 지원 부기능', '3위 · 보조 3차기능'];
+
+  top3.forEach((code, idx) => {
+    const score = Math.round(ratings[code] || 50);
+    const fullName = COGNITIVE_LABEL_MAP[code] || code;
+    const desc = COGNITIVE_DESCRIPTIONS[code] || '해당 인지기능의 주요 발달 특성입니다.';
+
+    const card = document.createElement('div');
+    card.className = 'top-cog-card';
+    card.innerHTML = `
+      <div class="top-cog-body">
+        <div class="top-cog-head">
+          <span class="top-cog-name">
+            <span class="top-cog-rank">${rankLabels[idx]}</span>
+            <span>${fullName}</span>
+          </span>
+          <span class="top-cog-score">${score}%</span>
+        </div>
+        <div class="top-cog-desc">${desc}</div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function setupHDCanvas(canvas, logicalWidth, logicalHeight) {
+  const dpr = Math.max(window.devicePixelRatio || 1, 2);
+  canvas.width = logicalWidth * dpr;
+  canvas.height = logicalHeight * dpr;
+  canvas.style.width = `${logicalWidth}px`;
+  canvas.style.height = `${logicalHeight}px`;
+
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w: logicalWidth, h: logicalHeight };
+}
+
+function getDirectionalTextPos(angle, cx, cy, rOffset) {
+  const lx = cx + rOffset * Math.cos(angle);
+  const ly = cy + rOffset * Math.sin(angle);
+
+  let align = 'center';
+  let baseline = 'middle';
+
+  const cos = Math.cos(angle);
+  const sin = Math.sin(angle);
+
+  if (cos > 0.15) {
+    align = 'left';
+  } else if (cos < -0.15) {
+    align = 'right';
+  } else {
+    align = 'center';
+  }
+
+  if (sin > 0.15) {
+    baseline = 'top';
+  } else if (sin < -0.15) {
+    baseline = 'bottom';
+  } else {
+    baseline = 'middle';
+  }
+
+  return { lx, ly, align, baseline };
+}
+
 function drawRadarChart(ratings) {
   const canvas = document.getElementById('radar-canvas');
   if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const w = canvas.width, h = canvas.height;
-  const cx = w / 2, cy = h / 2, r = 125;
+
+  const { ctx, w, h } = setupHDCanvas(canvas, 400, 310);
+  const cx = w / 2, cy = h / 2, r = 100;
 
   ctx.clearRect(0, 0, w, h);
 
   const keys = Object.keys(ratings);
   const total = keys.length;
 
-  ctx.strokeStyle = 'rgba(74, 222, 128, 0.2)';
+  // Background concentric grid rings with level % labels (25%, 50%, 75%, 100%)
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
   ctx.lineWidth = 1;
   for (let level = 1; level <= 4; level++) {
     const curR = (r / 4) * level;
@@ -1215,28 +1314,41 @@ function drawRadarChart(ratings) {
     }
     ctx.closePath();
     ctx.stroke();
+
+    // Concentric level percent indicator on top vertical axis
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+    ctx.font = '600 9px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText(`${level * 25}%`, cx, cy - curR + 2);
   }
 
+  // Radial axis lines and outward directional labels
   for (let i = 0; i < total; i++) {
     const angle = (i / total) * Math.PI * 2 - Math.PI / 2;
     ctx.beginPath();
     ctx.moveTo(cx, cy);
     ctx.lineTo(cx + r * Math.cos(angle), cy + r * Math.sin(angle));
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
     ctx.stroke();
 
-    ctx.fillStyle = '#FFD466';
-    ctx.font = 'bold 11px IBM Plex Sans KR';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    const lx = cx + (r + 26) * Math.cos(angle);
-    const ly = cy + (r + 26) * Math.sin(angle);
-    const labelText = COGNITIVE_LABEL_MAP[keys[i]] || keys[i];
-    ctx.fillText(labelText, lx, ly);
+    const score = Math.round(ratings[keys[i]] || 50);
+    const fnName = COGNITIVE_LABEL_MAP[keys[i]] || keys[i];
+    const fullLabel = `${fnName} ${score}%`;
+
+    const { lx, ly, align, baseline } = getDirectionalTextPos(angle, cx, cy, r + 14);
+
+    ctx.fillStyle = '#818CF8';
+    ctx.font = 'bold 11px "IBM Plex Sans KR", sans-serif';
+    ctx.textAlign = align;
+    ctx.textBaseline = baseline;
+    ctx.fillText(fullLabel, lx, ly);
   }
 
+  // Filled polygon for ratings
   ctx.beginPath();
   for (let i = 0; i < total; i++) {
-    const score = ratings[keys[i]] || 50;
+    const score = Math.round(ratings[keys[i]] || 50);
     const curR = (r * (score / 100));
     const angle = (i / total) * Math.PI * 2 - Math.PI / 2;
     const x = cx + curR * Math.cos(angle);
@@ -1246,23 +1358,34 @@ function drawRadarChart(ratings) {
   }
   ctx.closePath();
 
-  ctx.fillStyle = 'rgba(255, 212, 102, 0.28)';
+  ctx.fillStyle = 'rgba(129, 140, 248, 0.25)';
   ctx.fill();
-  ctx.strokeStyle = '#FFD466';
+  ctx.strokeStyle = '#818CF8';
   ctx.lineWidth = 2.5;
   ctx.stroke();
 
+  // Draw crisp glowing green vertex dots
   for (let i = 0; i < total; i++) {
-    const score = ratings[keys[i]] || 50;
+    const score = Math.round(ratings[keys[i]] || 50);
     const curR = (r * (score / 100));
     const angle = (i / total) * Math.PI * 2 - Math.PI / 2;
     const x = cx + curR * Math.cos(angle);
     const y = cy + curR * Math.sin(angle);
 
+    // Glowing halo
     ctx.beginPath();
-    ctx.arc(x, y, 4.5, 0, Math.PI * 2);
+    ctx.arc(x, y, 6, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(52, 211, 153, 0.35)';
+    ctx.fill();
+
+    // Solid core dot
+    ctx.beginPath();
+    ctx.arc(x, y, 3.8, 0, Math.PI * 2);
     ctx.fillStyle = '#34D399';
     ctx.fill();
+    ctx.strokeStyle = '#0F172A';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
   }
 }
 
@@ -1913,23 +2036,23 @@ function updateComparisonView() {
 }
 
 const COGNITIVE_LABEL_MAP = {
-  Ne: '외향직관 (Ne)',
-  Ni: '내향직관 (Ni)',
-  Se: '외향감각 (Se)',
-  Si: '내향감각 (Si)',
-  Te: '외향사고 (Te)',
-  Ti: '내향사고 (Ti)',
-  Fe: '외향감정 (Fe)',
-  Fi: '내향감정 (Fi)'
+  Ne: 'Ne (외향직관)',
+  Ni: 'Ni (내향직관)',
+  Se: 'Se (외향감각)',
+  Si: 'Si (내향감각)',
+  Te: 'Te (외향사고)',
+  Ti: 'Ti (내향사고)',
+  Fe: 'Fe (외향감정)',
+  Fi: 'Fi (내향감정)'
 };
 
 function renderComparisonRadar(typeA, typeB) {
   const canvas = document.getElementById('compare-radar-canvas');
   if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const w = canvas.width, h = canvas.height;
+
+  const { ctx, w, h } = setupHDCanvas(canvas, 400, 310);
   const cx = w / 2, cy = h / 2;
-  const radius = Math.min(w, h) * 0.33;
+  const radius = 100;
 
   ctx.clearRect(0, 0, w, h);
 
@@ -1958,12 +2081,11 @@ function renderComparisonRadar(typeA, typeB) {
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
     ctx.stroke();
 
-    const lx = cx + (radius + 30) * Math.cos(angle);
-    const ly = cy + (radius + 30) * Math.sin(angle);
+    const { lx, ly, align, baseline } = getDirectionalTextPos(angle, cx, cy, radius + 14);
     ctx.fillStyle = '#F8FAFC';
-    ctx.font = 'bold 12px "IBM Plex Sans KR", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
+    ctx.font = 'bold 11px "IBM Plex Sans KR", sans-serif';
+    ctx.textAlign = align;
+    ctx.textBaseline = baseline;
     const krLabel = COGNITIVE_LABEL_MAP[functions[i]] || functions[i];
     ctx.fillText(krLabel, lx, ly);
   }
@@ -2032,7 +2154,7 @@ function drawRadarPoly(ctx, cx, cy, radius, functions, scores, fillStyle, stroke
   ctx.fillStyle = fillStyle;
   ctx.fill();
   ctx.strokeStyle = strokeStyle;
-  ctx.lineWidth = 2;
+  ctx.lineWidth = 2.2;
   ctx.stroke();
 
   functions.forEach((fn, i) => {
@@ -2040,10 +2162,14 @@ function drawRadarPoly(ctx, cx, cy, radius, functions, scores, fillStyle, stroke
     const angle = (i / total) * Math.PI * 2 - Math.PI / 2;
     const x = cx + radius * val * Math.cos(angle);
     const y = cy + radius * val * Math.sin(angle);
+
     ctx.beginPath();
     ctx.arc(x, y, 4, 0, Math.PI * 2);
     ctx.fillStyle = strokeStyle;
     ctx.fill();
+    ctx.strokeStyle = '#0F172A';
+    ctx.lineWidth = 1;
+    ctx.stroke();
   });
 }
 
@@ -2124,11 +2250,35 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+function initEvidenceCardToggle() {
+  const btnToggle = document.getElementById('btn-toggle-evidence');
+  const collapseBody = document.getElementById('evidence-collapse-body');
+  if (!btnToggle || !collapseBody) return;
+
+  btnToggle.addEventListener('click', () => {
+    playSound('click');
+    const isHidden = collapseBody.style.display === 'none';
+    collapseBody.style.display = isHidden ? 'block' : 'none';
+    btnToggle.classList.toggle('expanded', isHidden);
+    btnToggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+    const lbl = btnToggle.querySelector('.toggle-lbl');
+    if (lbl) lbl.textContent = isHidden ? '접기' : '상세 보기';
+  });
+
+  btnToggle.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      btnToggle.click();
+    }
+  });
+}
+
 /* ------------------ APP INITIALIZATION ------------------ */
 document.addEventListener('DOMContentLoaded', () => {
   checkAndPromptRestoration();
   initCompareSelectors();
   initTouchSwipeTabs();
   initDeepLinkCheck();
+  initEvidenceCardToggle();
 });
 
