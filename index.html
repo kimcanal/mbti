@@ -53,6 +53,14 @@
           <span class="brand-tag">OEJTS 기반 MBTI 테스트</span>
         </div>
       </div>
+      <div class="nav-actions">
+        <button class="nav-btn" id="nav-btn-encyclopedia" aria-label="유형 백과사전 열기">
+          <span>📚 백과사전</span>
+        </button>
+        <button class="nav-btn" id="nav-btn-compare" aria-label="1:1 유형 비교 열기">
+          <span>⚖️ 1:1 비교</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -498,21 +506,12 @@
         <!-- Action Floating Bar -->
         <div class="result-action-bar">
           <button class="btn-primary btn-action" id="btn-download-card">
-            <span>🖼️ 결과 리포트 이미지 저장 (PNG)</span>
+            <span>🖼️ 이미지 저장</span>
           </button>
-          <button class="btn-ghost-nav" id="btn-copy-link">
-            <span>🔗 링크 복사</span>
-          </button>
-          <button class="btn-ghost-nav" id="btn-share-sns">
+          <button class="btn-secondary btn-action" id="btn-share-sns">
             <span>📱 결과 공유</span>
           </button>
-          <button class="btn-ghost-nav" id="btn-open-compare">
-            <span>⚖️ 1:1 유형 비교</span>
-          </button>
-          <button class="btn-ghost-nav" id="btn-open-encyclopedia-result">
-            <span>📚 백과사전 보기</span>
-          </button>
-          <button class="btn-ghost-nav" id="btn-restart">
+          <button class="btn-ghost-action btn-action" id="btn-restart">
             <span>🔄 다시 검사하기</span>
           </button>
         </div>
@@ -524,6 +523,20 @@
     </section>
 
   </main>
+
+  <!-- Footer Navigation & Disclaimer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <span class="footer-logo">🧭 성격 나침반</span>
+        <p class="footer-desc">오픈소스 심리측정 모델(OEJTS) 기반 무료 MBTI 성향 및 8대 심리 인지기능 분석 서비스</p>
+      </div>
+      <div class="footer-copyright">
+        © 2026 성격 나침반 (Personality Compass). All rights reserved.<br>
+        <span class="footer-disclaimer">본 서비스는 학술용 OEJTS 모델 기반이며, 공식 MBTI® 상표 검사와 구별되는 독립적인 참고 분석 도구입니다.</span>
+      </div>
+    </div>
+  </footer>
 
   <!-- MODAL 1: ENCYCLOPEDIA -->
   <div class="modal-overlay" id="modal-encyclopedia" role="dialog" aria-modal="true"

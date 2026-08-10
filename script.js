@@ -1508,15 +1508,10 @@ function openEncyclopediaModal() {
   modalEncyclopedia.classList.add('active');
 }
 
-const btnOpenEncyclopedia = document.getElementById('btn-open-encyclopedia');
-if (btnOpenEncyclopedia) {
-  btnOpenEncyclopedia.addEventListener('click', openEncyclopediaModal);
-}
-
-const btnOpenEncyclopediaResult = document.getElementById('btn-open-encyclopedia-result');
-if (btnOpenEncyclopediaResult) {
-  btnOpenEncyclopediaResult.addEventListener('click', openEncyclopediaModal);
-}
+['btn-open-encyclopedia', 'nav-btn-encyclopedia'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('click', openEncyclopediaModal);
+});
 
 const btnCloseEncyclopedia = document.getElementById('btn-close-encyclopedia');
 if (btnCloseEncyclopedia && modalEncyclopedia) {
@@ -1888,19 +1883,23 @@ function initCompareSelectors() {
   selectCompareB.addEventListener('change', updateComparisonView);
 }
 
-if (btnOpenCompare && modalCompare) {
-  btnOpenCompare.addEventListener('click', () => {
-    playSound('click');
-    modalCompare.classList.add('active');
-    const currentType = (document.getElementById('result-type')?.textContent || 'ENFP').split('-')[0];
-    if (MBTI_DICTIONARY[currentType] && selectCompareA) {
-      selectCompareA.value = currentType;
-      const best = MBTI_DICTIONARY[currentType].bestMatch.split(',')[0].trim();
-      selectCompareB.value = MBTI_DICTIONARY[best] ? best : 'INTJ';
-    }
-    updateComparisonView();
-  });
+function openCompareModal() {
+  if (!modalCompare) return;
+  playSound('click');
+  modalCompare.classList.add('active');
+  const currentType = (document.getElementById('result-type')?.textContent || 'ENFP').split('-')[0];
+  if (MBTI_DICTIONARY[currentType] && selectCompareA) {
+    selectCompareA.value = currentType;
+    const best = MBTI_DICTIONARY[currentType].bestMatch.split(',')[0].trim();
+    selectCompareB.value = MBTI_DICTIONARY[best] ? best : 'INTJ';
+  }
+  updateComparisonView();
 }
+
+['btn-open-compare', 'nav-btn-compare'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('click', openCompareModal);
+});
 
 if (btnCloseCompare && modalCompare) {
   btnCloseCompare.addEventListener('click', () => {
@@ -2102,6 +2101,28 @@ function initTouchSwipeTabs() {
     }
   }, { passive: true });
 }
+
+/* ------------------ GLOBAL MODAL ACCESSIBILITY ------------------ */
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    if (modalEncyclopedia && modalEncyclopedia.classList.contains('active')) {
+      modalEncyclopedia.classList.remove('active');
+    }
+    if (modalCompare && modalCompare.classList.contains('active')) {
+      modalCompare.classList.remove('active');
+    }
+  }
+});
+
+[modalEncyclopedia, modalCompare].forEach(modal => {
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.remove('active');
+      }
+    });
+  }
+});
 
 /* ------------------ APP INITIALIZATION ------------------ */
 document.addEventListener('DOMContentLoaded', () => {
