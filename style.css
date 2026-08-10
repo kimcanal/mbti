@@ -113,16 +113,22 @@ body { min-height: 100vh; display: flex; flex-direction: column; align-items: ce
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 6px;
 }
-.compass-glow { display: none; }
-.compass { width: 100px; height: 100px; position: relative; z-index: 1; }
+.compass-glow {
+  display: block;
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.3) 0%, rgba(20, 184, 166, 0.2) 45%, transparent 70%);
+  filter: blur(12px);
+  z-index: 0;
+}
+.compass { width: 114px; height: 114px; position: relative; z-index: 1; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3)); }
 .dial-ring-outer { fill: none; stroke: var(--line); stroke-width: 2; }
 .dial-ring-inner { fill: var(--bg-sub); stroke: var(--accent-mid); stroke-width: 1.5; }
 .dial-label { font-family: var(--font-mono); font-size: 10px; fill: var(--ink-muted); text-anchor: middle; font-weight: 700; }
-.needle { stroke-linecap: round; stroke-width: 3; }
-.needle-gold { stroke: var(--accent); }
-.needle-teal { stroke: var(--ink-muted); }
-.needle-hub  { fill: var(--accent); }
 .needle-group { transform-origin: 100px 100px; transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
 .tick { stroke: var(--line); stroke-width: 1; }
 

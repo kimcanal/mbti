@@ -511,7 +511,7 @@ function showScreen(name) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-/* ------------------ INTRO COMPASS ANIMATION ------------------ */
+/* ------------------ INTRO COMPASS ANIMATION & PHYSICS ------------------ */
 function drawTicks() {
   const g = document.querySelector('#compass-intro .ticks');
   if (!g) return;
@@ -530,17 +530,62 @@ function drawTicks() {
 }
 drawTicks();
 
-function idleNeedle() {
+const requestAnimFrame = typeof window !== 'undefined' && window.requestAnimationFrame
+  ? window.requestAnimationFrame.bind(window)
+  : (cb => setTimeout(cb, 16));
+
+function initCompassPhysics() {
   const needle = document.getElementById('needle-intro');
+  const miniNeedle = document.querySelector('.mini-needle-group');
   if (!needle) return;
-  let t = 0;
-  setInterval(() => {
-    t += 0.05;
-    const deg = Math.sin(t) * 12;
-    needle.style.transform = `rotate(${deg}deg)`;
-  }, 60);
+
+  let currentAngle = 0;
+  let targetAngle = 180;
+  let velocity = 0;
+  let direction = 1;
+
+  // Physical spring & recoil constants
+  const stiffness = 0.045;
+  const damping = 0.85;
+
+  function updatePhysics() {
+    const force = (targetAngle - currentAngle) * stiffness;
+    velocity = (velocity + force) * damping;
+    currentAngle += velocity;
+
+    needle.style.transform = `rotate(${currentAngle}deg)`;
+
+    if (miniNeedle) {
+      miniNeedle.style.transform = `rotate(${currentAngle * 0.5}deg)`;
+      miniNeedle.style.transformOrigin = '20px 20px';
+    }
+
+    requestAnimFrame(updatePhysics);
+  }
+
+  requestAnimFrame(updatePhysics);
+
+  // Autonomous Recoil Loop: Alternate between Clockwise and Counter-Clockwise with Spring Recoil
+  function stepRecoilLoop() {
+    direction = -direction;
+    const amount = direction * (180 + Math.random() * 260);
+    targetAngle += amount;
+    velocity += direction * (15 + Math.random() * 20);
+
+    const nextInterval = 2200 + Math.random() * 1300;
+    setTimeout(stepRecoilLoop, nextInterval);
+  }
+
+  setTimeout(stepRecoilLoop, 400);
+
+  window.triggerCompassSpin = function(extraSpins = 1) {
+    const dir = Math.random() > 0.5 ? 1 : -1;
+    targetAngle += dir * (360 * extraSpins + Math.random() * 90);
+    velocity += dir * 30;
+  };
 }
-idleNeedle();
+
+initCompassPhysics();
 
 /* ------------------ MODE SELECTION ------------------ */
 document.querySelectorAll('.mode-card').forEach(card => {
@@ -550,9 +595,13 @@ document.querySelectorAll('.mode-card').forEach(card => {
     const radio = card.querySelector('input');
     if (radio) {
       radio.checked = true;
-      currentMode = radio.value;
+      currentMode = radio.value || card.dataset.mode;
     }
     playSound('click');
+
+    if (window.triggerCompassSpin) {
+      window.triggerCompassSpin(1);
+    }
   });
 });
 
@@ -672,6 +721,9 @@ document.getElementById('btn-back').addEventListener('click', () => {
 });
 
 document.getElementById('btn-start').addEventListener('click', () => {
+  if (window.triggerCompassSpin) {
+    window.triggerCompassSpin(2);
+  }
   prepareQuestions();
   playSound('click');
   showScreen('quiz');

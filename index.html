@@ -38,9 +38,14 @@
         <div class="logo-icon-wrap">
           <svg class="mini-compass" viewBox="0 0 40 40">
             <circle cx="20" cy="20" r="18" class="mini-ring" />
-            <line x1="20" y1="20" x2="20" y2="7" class="mini-needle-n" />
-            <line x1="20" y1="20" x2="20" y2="33" class="mini-needle-s" />
-            <circle cx="20" cy="20" r="2.5" class="mini-hub" />
+            <g class="mini-needle-group">
+              <polygon points="20,6 17,20 20,20" fill="#F59E0B" />
+              <polygon points="20,6 23,20 20,20" fill="#D97706" />
+              <polygon points="20,34 17,20 20,20" fill="#2DD4BF" />
+              <polygon points="20,34 23,20 20,20" fill="#0F766E" />
+              <circle cx="20" cy="20" r="3" fill="#FDE047" stroke="#92400E" stroke-width="0.8" />
+              <circle cx="19.2" cy="19.2" r="0.8" fill="#FFF" />
+            </g>
           </svg>
         </div>
         <div class="brand-text">
@@ -60,6 +65,34 @@
           <div class="compass-hero-wrap">
             <div class="compass-glow"></div>
             <svg viewBox="0 0 200 200" class="compass" id="compass-intro">
+              <defs>
+                <!-- Needle Shadow -->
+                <filter id="needle-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="2" dy="4" stdDeviation="3" flood-color="#000000" flood-opacity="0.5" />
+                </filter>
+                <!-- Metallic Gradients -->
+                <linearGradient id="north-light" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FBBF24" />
+                  <stop offset="100%" stop-color="#F59E0B" />
+                </linearGradient>
+                <linearGradient id="north-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#D97706" />
+                  <stop offset="100%" stop-color="#B45309" />
+                </linearGradient>
+                <linearGradient id="south-light" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#2DD4BF" />
+                  <stop offset="100%" stop-color="#14B8A6" />
+                </linearGradient>
+                <linearGradient id="south-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0F766E" />
+                  <stop offset="100%" stop-color="#115E59" />
+                </linearGradient>
+                <linearGradient id="hub-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FDE047" />
+                  <stop offset="100%" stop-color="#D97706" />
+                </linearGradient>
+              </defs>
+
               <circle cx="100" cy="100" r="94" class="dial-ring-outer" />
               <circle cx="100" cy="100" r="82" class="dial-ring-inner" />
               <g class="ticks"></g>
@@ -67,10 +100,21 @@
               <text x="100" y="186" class="dial-label">S</text>
               <text x="14" y="104" class="dial-label">W</text>
               <text x="186" y="104" class="dial-label">E</text>
-              <g id="needle-intro" class="needle-group">
-                <line x1="100" y1="100" x2="100" y2="28" class="needle needle-gold" />
-                <line x1="100" y1="100" x2="100" y2="172" class="needle needle-teal" />
-                <circle cx="100" cy="100" r="7" class="needle-hub" />
+
+              <!-- Realistic 3D Needle Group -->
+              <g id="needle-intro" class="needle-group" filter="url(#needle-shadow)">
+                <!-- North Pointer 3D Bevel (Gold / Amber) -->
+                <polygon points="100,24 91,100 100,100" fill="url(#north-light)" />
+                <polygon points="100,24 109,100 100,100" fill="url(#north-dark)" />
+
+                <!-- South Pointer 3D Bevel (Teal / Cyan) -->
+                <polygon points="100,176 91,100 100,100" fill="url(#south-light)" />
+                <polygon points="100,176 109,100 100,100" fill="url(#south-dark)" />
+
+                <!-- Center Pivot Brass Screw Hub -->
+                <circle cx="100" cy="100" r="10" fill="url(#hub-grad)" stroke="#B45309" stroke-width="1.2" />
+                <circle cx="100" cy="100" r="5" fill="#0F172A" />
+                <circle cx="98.2" cy="98.2" r="1.8" fill="#FFFFFF" opacity="0.85" />
               </g>
             </svg>
           </div>
